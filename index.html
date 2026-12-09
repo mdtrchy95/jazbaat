@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazbaat · Discord Community</title>
+<meta name="description" content="Jazbaat: jo dil mein hai, yahan keh do. Shayari, events, giveaways, games aur dil ki baatein.">
+<meta name="theme-color" content="#14110F">
+<meta property="og:title" content="Jazbaat · Discord Community">
+<meta property="og:description" content="Jo dil mein hai, yahan keh do. Join discord.gg/Jazbaat">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#F08A5D;--bg:#14110F;--cream:#EFEBE2;--ink:#1A1612;--muted:#A89F96;--line:#2D2723;--serif:'Instrument Serif',serif;--hand:'Caveat',cursive;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Geist',system-ui,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.page{position:relative;overflow:hidden}
+.content{position:relative;z-index:1}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.mono{font-family:var(--mono);text-transform:uppercase}
+.btn{cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+/* background */
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(140px);animation:glow 12s ease-in-out infinite}
+.star{position:absolute;border-radius:50%;background:var(--cream);animation:twinkle 5s ease-in-out infinite}
+.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:overlay}
+@keyframes glow{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.34;transform:scale(1.12)}}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{padding-top:20px;padding-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:16px}
+.avatar{position:relative;width:52px;height:52px;border-radius:50%;background:#2A2420 center/cover no-repeat;border:1px solid #3A322D;display:flex;align-items:center;justify-content:center;font-family:'Tiro Devanagari Hindi',serif;font-size:28px}
+.dot-online{position:absolute;right:-4px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#3DBE6B;border:3px solid var(--bg)}
+.logo{font-family:var(--serif);font-size:38px;letter-spacing:-.5px;line-height:1}
+.logo i{font-style:normal;color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.round{width:52px;height:52px;border-radius:50%;background:transparent;border:1px solid #3A322D;color:var(--cream);display:flex;align-items:center;justify-content:center;padding:0}
+.join-sm{height:52px;padding:0 26px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;font-size:17px;display:flex;align-items:center}
+
+/* hero */
+.hero{padding-top:72px;padding-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;gap:56px 48px}
+.hero-l{flex:1.3 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:2.5px;color:var(--muted)}
+.eyebrow b{width:10px;height:10px;border-radius:50%;background:#3DBE6B;flex:none}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,116px);line-height:.95;letter-spacing:-2px}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+.sub{font-size:20px;line-height:1.5;color:var(--muted);max-width:520px}
+.sub span{color:var(--cream)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--accent);color:var(--ink);padding:0 36px;height:72px;border-radius:999px;font-weight:600;font-size:20px;box-shadow:inset 0 3px 6px rgba(255,255,255,.35),0 16px 32px -12px rgba(240,138,93,.6)}
+.hero-r{flex:1 1 320px;min-width:0;display:flex;justify-content:center;padding:24px 0}
+.polaroid-wrap{position:relative;width:100%;max-width:380px;transform:rotate(3deg)}
+.tape{position:absolute;top:-16px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(240,200,140,.6);transform:rotate(-5deg);z-index:2}
+.polaroid{background:var(--cream);padding:16px 16px 20px;border-radius:6px;box-shadow:0 36px 64px -24px rgba(0,0,0,.8);color:var(--ink)}
+.slot{width:100%;aspect-ratio:4/5;background:#2A2420 center/cover no-repeat;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:15px}
+.cap{display:flex;align-items:flex-end;justify-content:space-between;padding:18px 4px 0;gap:12px}
+.cap .hand{font-family:var(--hand);font-weight:600;font-size:32px;line-height:1}
+.cap .date{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:#6B6259}
+.sticker{position:absolute;top:40px;right:-14px;background:var(--accent);color:var(--ink);font-family:var(--hand);font-weight:600;font-size:28px;padding:8px 16px;transform:rotate(6deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.6);z-index:2}
+
+/* player */
+.player-row{padding-bottom:96px;display:flex;justify-content:center}
+.player{width:100%;max-width:640px;background:#1B1714;border:1px solid var(--line);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:2px;color:var(--muted)}
+.player-top .st{display:flex;align-items:center;gap:8px;color:#3DBE6B}
+.player-top .st b{width:10px;height:10px;border-radius:50%;background:#3DBE6B}
+.track{display:flex;align-items:center;gap:20px;background:#241F1B;border-radius:20px;padding:16px 20px}
+.disc{flex:none;animation:spin 7s linear infinite;animation-play-state:paused}
+.track .t1{font-size:20px;font-weight:600}
+.track .t2{font-family:var(--mono);font-size:14px;color:var(--muted);margin-top:4px}
+.controls{display:flex;align-items:center;gap:20px}
+.play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accent);border:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.eqbars{display:flex;align-items:flex-end;gap:5px;height:28px}
+.bar{width:4px;height:28px;border-radius:2px;background:var(--accent);transform-origin:bottom;animation:eq 1s ease-in-out infinite;animation-play-state:paused}
+.on .bar,.on .disc{animation-play-state:running}
+.lyric{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.15;color:var(--accent);text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center;padding:0 8px;transition:opacity .6s}
+.ytbox{display:none;align-self:center;width:100%;max-width:356px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#241F1B}
+.ytbox.show{display:block}
+.ytbox iframe{width:100%;height:100%;border:0}
+.ytlink{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #3A322D;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:500}
+.hint{flex:1;min-width:0;font-size:15px;line-height:1.4;color:var(--muted)}
+.ico-pause{display:none}
+.on .ico-pause{display:block}
+.on .ico-play{display:none}
+
+/* marquee */
+.marq-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:30px 0}
+.marq{display:flex;width:max-content;animation:marquee 36s linear infinite}
+.marq div{display:flex;align-items:center;gap:40px;padding-right:40px;font-family:var(--serif);font-style:italic;font-size:48px;white-space:nowrap}
+
+/* facts */
+.facts{display:flex;flex-wrap:wrap}
+.fact{flex:1 1 240px;min-width:0;padding:48px 28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.fact .big{font-family:var(--serif);font-size:72px;line-height:1}
+.fact .lbl{font-family:var(--mono);font-size:14px;letter-spacing:2.5px;color:var(--muted)}
+.fact.live{display:none}
+
+/* sections */
+h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,104px);line-height:1;letter-spacing:-2px}
+.inside{padding-top:120px;padding-bottom:104px;display:flex;flex-direction:column;gap:64px}
+.inside-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.cards{display:flex;flex-wrap:wrap;gap:36px 32px;padding:8px 8px 0}
+.card{flex:1 1 440px;min-width:0;padding:40px;display:flex;flex-direction:column;gap:22px}
+.card .n{font-family:var(--mono);font-size:15px;letter-spacing:2px}
+.card .t{font-family:var(--serif);font-size:64px;line-height:1;letter-spacing:-1px}
+.card .h{font-family:var(--hand);font-weight:600;font-size:32px;line-height:1.1}
+.card .c{font-family:var(--mono);font-size:15px;letter-spacing:1px;padding-top:12px}
+.c1{background:var(--cream);color:var(--ink);border-radius:24px;transform:rotate(-1.5deg);box-shadow:0 32px 56px -28px rgba(0,0,0,.8)}
+.c1 .n,.c1 .c{color:#6B6259}.c1 .h{color:#3A322D}
+.c2{background:#1E1A17;border:1px solid var(--line);border-radius:24px;transform:rotate(1deg)}
+.c2 .n,.c2 .c{color:var(--muted)}.c2 .h{color:var(--accent)}
+.c3{background:var(--accent);color:var(--ink);border-radius:40px;transform:rotate(.8deg);box-shadow:inset 0 8px 16px rgba(255,255,255,.4),inset 0 -14px 28px rgba(120,40,10,.3),0 28px 48px -24px rgba(240,138,93,.5)}
+.c3 .n,.c3 .c{color:#4A2A1A}
+.c4{background-color:#F3EFE4;background-image:repeating-linear-gradient(transparent 0,transparent 35px,#C9D6E8 35px,#C9D6E8 36px);color:var(--ink);border-radius:12px;border-left:4px solid #E3A0A8;transform:rotate(-.8deg);box-shadow:0 32px 56px -28px rgba(0,0,0,.8)}
+.c4 .n,.c4 .c{color:#6B6259}.c4 .h{color:#2B3A5A}
+
+.usool{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(27,23,20,.6)}
+.usool .wrap{padding-top:104px;padding-bottom:112px;display:flex;flex-direction:column;gap:64px}
+.notes{display:flex;flex-wrap:wrap;gap:32px;padding:8px}
+.note{flex:1 1 230px;min-width:0;color:var(--ink);padding:32px 28px 36px;box-shadow:0 24px 40px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:14px}
+.note .h{font-family:var(--hand);font-weight:600;font-size:38px;line-height:1}
+.note p{margin:0;font-size:16px;line-height:1.55}
+
+.join{padding-top:112px;padding-bottom:112px}
+.join-card{background:var(--cream);color:var(--ink);border-radius:40px;padding:72px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px 56px;box-shadow:0 40px 80px -32px rgba(0,0,0,.8)}
+.join-card .l{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.join-card h2{font-size:clamp(52px,8vw,92px);line-height:.98}
+.join-card h2 em{color:#C2502A}
+.join-card .hand{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.1;color:#3A322D}
+.cta-dark{background:var(--ink);color:var(--cream);box-shadow:none}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:32px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:14px;letter-spacing:1.5px;color:var(--muted)}
+footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
+
+@media (max-width:560px){
+ .join-card{padding:48px 28px}
+ .card{padding:32px}
+ .fact{padding:36px 0}
+ .fact .big{font-size:60px}
+}
+@media (prefers-reduced-motion:reduce){.orb,.star,.marq,.bar,.disc{animation:none}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+
+<div class="bg" aria-hidden="true">
+<div class="orb" style="left:-220px;top:40px;width:640px;height:640px;background:#F08A5D"></div>
+<div class="orb" style="right:-260px;top:1500px;width:620px;height:620px;background:#E56B8A;animation-delay:-6s"></div>
+<div class="orb" style="left:-200px;top:2900px;width:600px;height:600px;background:#F08A5D;animation-delay:-9s"></div>
+<span class="star" style="left:8%;top:320px;width:2px;height:2px;animation-delay:-1s"></span>
+<span class="star" style="left:18%;top:980px;width:3px;height:3px;animation-delay:-3s"></span>
+<span class="star" style="left:27%;top:1900px;width:2px;height:2px;animation-delay:-5s"></span>
+<span class="star" style="left:36%;top:540px;width:2px;height:2px;animation-delay:-2s"></span>
+<span class="star" style="left:47%;top:2400px;width:3px;height:3px;animation-delay:-4s"></span>
+<span class="star" style="left:55%;top:220px;width:2px;height:2px;animation-delay:-6s"></span>
+<span class="star" style="left:63%;top:1300px;width:2px;height:2px;animation-delay:-7s"></span>
+<span class="star" style="left:72%;top:2800px;width:3px;height:3px;animation-delay:-2.5s"></span>
+<span class="star" style="left:81%;top:760px;width:2px;height:2px;animation-delay:-8s"></span>
+<span class="star" style="left:90%;top:1700px;width:3px;height:3px;animation-delay:-1.5s"></span>
+<span class="star" style="left:94%;top:3300px;width:2px;height:2px;animation-delay:-4.5s"></span>
+<span class="star" style="left:12%;top:3500px;width:2px;height:2px;animation-delay:-6.5s"></span>
+<svg class="grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+</div>
+
+<div class="content">
+
+<!-- NAV -->
+<header class="nav">
+<div class="wrap">
+<div class="brand">
+<div class="avatar" id="avatar">ज<span class="dot-online"></span></div>
+<div class="logo" id="serverName">Jazbaat<i>.</i></div>
+</div>
+<div class="nav-actions">
+<button type="button" class="btn round" data-music aria-label="Background music on ya off">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+</button>
+<a class="btn join-sm" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener">Join</a>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="wrap hero">
+<div class="hero-l">
+<div class="eyebrow mono"><b></b><span id="eyebrowText">Discord community · jazbaat.site</span></div>
+<h1>jo dil mein hai,<br><em>yahan keh do.</em></h1>
+<div class="sub">shayari · events · giveaways · games<br><span>ek chhota sa ghar, sirf jazbaat ke liye.</span></div>
+<div><a class="btn cta" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener"><span>Join discord.gg/Jazbaat</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div class="hero-r">
+<div class="polaroid-wrap">
+<div class="tape"></div>
+<div class="polaroid">
+<div class="slot" id="photo">Server ki photo</div>
+<div class="cap"><div class="hand">dil se, bina filter ♡</div><div class="date">DEC '26</div></div>
+</div>
+<div class="sticker">sab jagah welcome</div>
+</div>
+</div>
+</section>
+
+<!-- NOW PLAYING -->
+<section class="wrap player-row">
+<div class="player" id="player">
+<div class="player-top mono"><span>Now playing · Jazbaat ambient</span><span class="st"><b></b><span id="musicLabel">paused</span></span></div>
+<div class="track">
+<svg class="disc" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#A89F96" stroke-width="2"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="8" fill="#EFEBE2" stroke="none"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" stroke-linecap="round"/></svg>
+<div style="min-width:0"><div class="t1">raat ka halka sa music</div><div class="t2" id="t2">play dabao, loop mein chalega</div></div>
+</div>
+<div class="lyric" id="lyric" aria-live="polite">jo kehna tha, wo chup mein keh diya</div>
+<a class="btn ytlink" href="https://youtube.com/shorts/Omyy4PwfXkM" target="_blank" rel="noopener">Gaana YouTube par suno <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+<div class="controls">
+<button type="button" class="btn play" data-music aria-label="Music play ya pause">
+<svg class="ico-play" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>
+<svg class="ico-pause" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+</button>
+<div class="eqbars" aria-hidden="true"><span class="bar"></span><span class="bar" style="animation-delay:-.3s"></span><span class="bar" style="animation-delay:-.6s"></span><span class="bar" style="animation-delay:-.15s"></span></div>
+<div class="hint">Play dabao, aur halki si dhun ke saath page ghoomo.</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq-wrap" aria-hidden="true"><div class="marq" id="marq"></div></div>
+
+<!-- FACTS -->
+<section class="wrap facts">
+<div class="fact live" id="factMembers"><div class="big" id="membersBig">0</div><div class="lbl">MEMBERS</div></div>
+<div class="fact live" id="factOnline"><div class="big" id="onlineBig">0</div><div class="lbl">ONLINE ABHI</div></div>
+<div class="fact"><div class="big">24/7</div><div class="lbl">ALWAYS OPEN</div></div>
+<div class="fact"><div class="big">Free</div><div class="lbl">TO JOIN</div></div>
+<div class="fact"><div class="big">Hinglish</div><div class="lbl">APNI ZUBAAN</div></div>
+<div class="fact"><div class="big">/Jazbaat</div><div class="lbl">INVITE LINK</div></div>
+</section>
+
+<!-- INSIDE -->
+<section class="wrap inside" id="inside">
+<div class="inside-head">
+<h2>what's <em>inside.</em></h2>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="#F08A5D" style="flex:none"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
+</div>
+<div class="cards">
+<div class="card c1"><div class="n">01</div><div class="t">Events</div><div class="h">kuch na kuch chalta rehta hai</div><div class="c">#events →</div></div>
+<div class="card c2"><div class="n">02</div><div class="t">Giveaways</div><div class="h">kismat aazmao, mauka lo</div><div class="c">#giveaways →</div></div>
+<div class="card c3"><div class="n">03</div><div class="t">Games</div><div class="h">dosto ke saath game night</div><div class="c">#games →</div></div>
+<div class="card c4"><div class="n">04</div><div class="t">Dil ki baat</div><div class="h">shayari · raat ki baatein</div><div class="c">#dil-ki-baat →</div></div>
+</div>
+</section>
+
+<!-- USOOL -->
+<section class="usool" id="usool">
+<div class="wrap">
+<h2>ghar ke <em>usool.</em></h2>
+<div class="notes">
+<div class="note" style="background:#EFEBE2;transform:rotate(-2.5deg)"><div class="h">izzat sabse pehle</div><p>Har insaan ki baat aur feelings ki respect karo.</p></div>
+<div class="note" style="background:var(--accent);transform:rotate(1.8deg)"><div class="h">judge nahi, suno</div><p>Koi apni baat rakhe to pehle suno, salah tab do jab maange.</p></div>
+<div class="note" style="background:#EBB7C4;transform:rotate(-1.2deg)"><div class="h">privacy ka khayal</div><p>Yahan share hui baatein yahin rehti hain. Screenshot ya forward nahi.</p></div>
+<div class="note" style="background:#B9D3B2;transform:rotate(2.4deg)"><div class="h">spam ko na</div><p>Gaali-galoch, harassment aur promotion ke liye jagah nahi hai.</p></div>
+</div>
+</div>
+</section>
+
+<!-- JOIN -->
+<section class="wrap join" id="join">
+<div class="join-card">
+<div class="l"><h2>aao, apni <em>jagah</em> le lo.</h2><div class="hand">ek hello hi to door hai</div></div>
+<a class="btn cta cta-dark" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener"><span>Join discord.gg/Jazbaat</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+</div>
+</section>
+
+<footer>
+<div class="wrap"><div class="logo">Jazbaat<i>.</i></div><div>JAZBAAT.SITE · DISCORD.GG/JAZBAAT</div></div>
+</footer>
+
+</div>
+</div>
+
+<script>
+(function () {
+  var INVITE = 'Jazbaat'; // vanity code: discord.gg/Jazbaat
+
+  /* ticker */
+  var items = ['events', 'giveaways', 'games', 'shayari', 'raat ki baatein', 'music'];
+  var star = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>';
+  var one = items.map(function (t) { return '<div><span>' + t + '</span>' + star + '</div>'; }).join('');
+  document.getElementById('marq').innerHTML = one + one;
+
+  /* live server data from the public invite endpoint */
+  function fmt(n) { return Number(n).toLocaleString('en-IN'); }
+  function loadServer() {
+    fetch('https://discord.com/api/v10/invites/' + INVITE + '?with_counts=true')
+      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function (d) {
+        var g = d.guild || {};
+        var members = d.approximate_member_count;
+        var online = d.approximate_presence_count;
+        if (typeof members === 'number' && typeof online === 'number') {
+          document.getElementById('eyebrowText').textContent = fmt(online) + ' online · ' + fmt(members) + ' members';
+          document.getElementById('membersBig').textContent = fmt(members);
+          document.getElementById('onlineBig').textContent = fmt(online);
+          document.getElementById('factMembers').style.display = 'flex';
+          document.getElementById('factOnline').style.display = 'flex';
+        }
+        if (g.id && g.icon) {
+          var ext = g.icon.indexOf('a_') === 0 ? 'gif' : 'png';
+          var iconUrl = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.' + ext + '?size=512';
+          var av = document.getElementById('avatar');
+          av.style.backgroundImage = 'url(' + iconUrl + ')';
+          av.childNodes[0].nodeValue = '';
+          var fav = document.querySelector('link[rel="icon"]');
+          if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
+          fav.href = iconUrl;
+        }
+        if (g.id) {
+          var photoUrl = null;
+          if (g.banner) photoUrl = 'https://cdn.discordapp.com/banners/' + g.id + '/' + g.banner + '.png?size=1024';
+          else if (g.splash) photoUrl = 'https://cdn.discordapp.com/splashes/' + g.id + '/' + g.splash + '.png?size=1024';
+          else if (g.icon) photoUrl = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.png?size=1024';
+          if (photoUrl) {
+            var ph = document.getElementById('photo');
+            ph.style.backgroundImage = 'url(' + photoUrl + ')';
+            ph.textContent = '';
+          }
+        }
+      })
+      .catch(function () { /* offline or blocked: the static design stays as is */ });
+  }
+  loadServer();
+  setInterval(loadServer, 5 * 60 * 1000);
+
+  /* shayari lines in the player */
+  var lines = ['jo kehna tha, wo chup mein keh diya', 'dil ki baat ab lafzon mein dhal gayi', 'kuch jazbaat bas mehsoos hote hain', 'raat ke saath saari baatein bahne do'];
+  var li = 0, lyricEl = document.getElementById('lyric');
+  setInterval(function () {
+    li = (li + 1) % lines.length;
+    lyricEl.style.opacity = 0;
+    setTimeout(function () { lyricEl.textContent = lines[li]; lyricEl.style.opacity = 1; }, 600);
+  }, 5000);
+
+  /* music: your audio file (music.m4a) with ambient fallback */
+  var track = new Audio('music.m4a');
+  track.loop = true;
+  track.preload = 'auto';
+  track.volume = 0.7;
+  var fileOk = true, audio = null, on = false;
+  var page = document.getElementById('page');
+  var label = document.getElementById('musicLabel');
+  function setOn(v) {
+    on = v;
+    page.classList.toggle('on', on);
+    label.textContent = on ? 'playing' : 'paused';
+  }
+  track.addEventListener('play', function () { setOn(true); });
+  track.addEventListener('pause', function () { setOn(false); });
+  track.addEventListener('error', function () {
+    fileOk = false;
+    document.getElementById('t2').textContent = 'ambient · tumhare browser mein bana';
+  });
+
+  function startAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    var ctx = new AC();
+    var master = ctx.createGain(); master.gain.value = 0;
+    var filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 900;
+    filter.connect(master); master.connect(ctx.destination);
+    var lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+    lfo.frequency.value = 0.08; lfoGain.gain.value = 250;
+    lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
+    [73.42, 146.83, 220.0, 261.63, 329.63, 440.0].forEach(function (f, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = i % 2 ? 'triangle' : 'sine';
+      o.frequency.value = f; o.detune.value = (i % 3 - 1) * 6;
+      g.gain.value = i === 0 ? 0.16 : 0.06;
+      o.connect(g); g.connect(filter); o.start();
+    });
+    audio = { ctx: ctx, master: master };
+    return true;
+  }
+  function toggle() {
+    try {
+      if (fileOk) {
+        if (on) { track.pause(); }
+        else {
+          var pr = track.play();
+          if (pr && pr.catch) pr.catch(function () { fileOk = false; toggle(); });
+        }
+        return;
+      }
+      if (!on) {
+        if (!audio && !startAudio()) return;
+        audio.ctx.resume();
+        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+        audio.master.gain.setTargetAtTime(0.35, audio.ctx.currentTime, 1.5);
+        setOn(true);
+      } else {
+        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+        audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.5);
+        var c = audio.ctx;
+        setTimeout(function () { if (!on) { try { c.suspend(); } catch (e) {} } }, 1800);
+        setOn(false);
+      }
+    } catch (e) {}
+  }
+  document.querySelectorAll('[data-music]').forEach(function (b) { b.addEventListener('click', toggle); });
+})();
+</script>
+</body>
+</html>
