@@ -28,10 +28,15 @@ a{text-decoration:none;color:inherit}
 
 /* background */
 .bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(140px);animation:glow 12s ease-in-out infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(140px);animation:glow 10s ease-in-out infinite,drift 26s ease-in-out infinite}
 .star{position:absolute;border-radius:50%;background:var(--cream);animation:twinkle 5s ease-in-out infinite}
 .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:overlay}
-@keyframes glow{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.34;transform:scale(1.12)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:.38}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(90px,60px) scale(1.12)}66%{transform:translate(-60px,110px) scale(.94)}}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.5}100%{transform:translateY(-900px) rotate(180deg);opacity:0}}
+@keyframes shoot{0%{transform:translate(0,0) rotate(25deg);opacity:0}1%{opacity:1}9%{transform:translate(520px,240px) rotate(25deg);opacity:0}100%{transform:translate(520px,240px) rotate(25deg);opacity:0}}
+.fl{position:absolute;animation:rise 22s linear infinite}
+.shoot{position:absolute;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:shoot 9s linear infinite}
 @keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
@@ -71,7 +76,7 @@ h1 em,h2 em{font-style:italic;color:var(--accent)}
 
 /* player */
 .player-row{padding-bottom:96px;display:flex;justify-content:center}
-.player{width:100%;max-width:640px;background:#1B1714;border:1px solid var(--line);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.player{width:100%;max-width:560px;background:#1B1714;border:1px solid var(--line);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:20px}
 .player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:2px;color:var(--muted)}
 .player-top .st{display:flex;align-items:center;gap:8px;color:#3DBE6B}
 .player-top .st b{width:10px;height:10px;border-radius:50%;background:#3DBE6B}
@@ -112,6 +117,8 @@ h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,1
 .inside-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
 .cards{display:flex;flex-wrap:wrap;gap:36px 32px;padding:8px 8px 0}
 .card{flex:1 1 440px;min-width:0;padding:40px;display:flex;flex-direction:column;gap:22px}
+a.card{color:inherit}
+.card:hover{filter:brightness(1.07)}
 .card .n{font-family:var(--mono);font-size:15px;letter-spacing:2px}
 .card .t{font-family:var(--serif);font-size:64px;line-height:1;letter-spacing:-1px}
 .card .h{font-family:var(--hand);font-weight:600;font-size:32px;line-height:1.1}
@@ -150,7 +157,7 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
  .fact{padding:36px 0}
  .fact .big{font-size:60px}
 }
-@media (prefers-reduced-motion:reduce){.orb,.star,.marq,.bar,.disc{animation:none}}
+@media (prefers-reduced-motion:reduce){.orb,.star,.marq,.bar,.disc,.fl,.shoot{animation:none}}
 </style>
 </head>
 <body>
@@ -172,6 +179,29 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 <span class="star" style="left:90%;top:1700px;width:3px;height:3px;animation-delay:-1.5s"></span>
 <span class="star" style="left:94%;top:3300px;width:2px;height:2px;animation-delay:-4.5s"></span>
 <span class="star" style="left:12%;top:3500px;width:2px;height:2px;animation-delay:-6.5s"></span>
+<span class="fl" style="left:61%;top:2350px;opacity:0;animation-duration:24s;animation-delay:-18s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#E56B8A"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:67%;top:2448px;opacity:0;animation-duration:26s;animation-delay:-19s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:59%;top:1742px;opacity:0;animation-duration:18s;animation-delay:-2s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:83%;top:671px;opacity:0;animation-duration:25s;animation-delay:-12s"><svg viewBox="0 0 24 24" width="18" height="18" fill="#E56B8A"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:96%;top:3021px;opacity:0;animation-duration:26s;animation-delay:-5s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#E56B8A"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:69%;top:758px;opacity:0;animation-duration:16s;animation-delay:-1s"><svg viewBox="0 0 24 24" width="18" height="18" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:78%;top:623px;opacity:0;animation-duration:28s;animation-delay:-14s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:77%;top:1300px;opacity:0;animation-duration:24s;animation-delay:-7s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:2%;top:3213px;opacity:0;animation-duration:17s;animation-delay:-14s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:72%;top:840px;opacity:0;animation-duration:27s;animation-delay:-8s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:67%;top:1683px;opacity:0;animation-duration:16s;animation-delay:-2s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:53%;top:941px;opacity:0;animation-duration:29s;animation-delay:-9s"><svg viewBox="0 0 24 24" width="18" height="18" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:4%;top:3305px;opacity:0;animation-duration:16s;animation-delay:-6s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:62%;top:2037px;opacity:0;animation-duration:27s;animation-delay:-12s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:74%;top:3078px;opacity:0;animation-duration:19s;animation-delay:-24s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:13%;top:1774px;opacity:0;animation-duration:21s;animation-delay:-0s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:19%;top:1509px;opacity:0;animation-duration:27s;animation-delay:-3s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="fl" style="left:61%;top:3764px;opacity:0;animation-duration:23s;animation-delay:-5s"><svg viewBox="0 0 24 24" width="8" height="8" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
+<span class="shoot" style="left:12%;top:260px;animation-delay:-0s"></span>
+<span class="shoot" style="left:58%;top:700px;animation-delay:-3s"></span>
+<span class="shoot" style="left:30%;top:1500px;animation-delay:-6s"></span>
+<span class="shoot" style="left:75%;top:2300px;animation-delay:-2s"></span>
+<span class="shoot" style="left:20%;top:3000px;animation-delay:-5s"></span>
 <svg class="grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 </div>
 
@@ -198,7 +228,7 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 <div class="hero-l">
 <div class="eyebrow mono"><b></b><span id="eyebrowText">Discord community · jazbaat.site</span></div>
 <h1>jo dil mein hai,<br><em>yahan keh do.</em></h1>
-<div class="sub">shayari · events · giveaways · games<br><span>ek chhota sa ghar, sirf jazbaat ke liye.</span></div>
+<div class="sub">shayari, events, giveaways aur bahut kuch<br><span>yahan har jazbaat ko mile ek awaaz.</span></div>
 <div><a class="btn cta" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener"><span>Join discord.gg/Jazbaat</span>
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
 </div>
@@ -217,20 +247,15 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 <!-- NOW PLAYING -->
 <section class="wrap player-row">
 <div class="player" id="player">
-<div class="player-top mono"><span>Now playing · Jazbaat ambient</span><span class="st"><b></b><span id="musicLabel">paused</span></span></div>
-<div class="track">
-<svg class="disc" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#A89F96" stroke-width="2"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="8" fill="#EFEBE2" stroke="none"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" stroke-linecap="round"/></svg>
-<div style="min-width:0"><div class="t1">raat ka halka sa music</div><div class="t2" id="t2">play dabao, loop mein chalega</div></div>
-</div>
+<div class="player-top mono"><span>Now playing</span><span class="st"><b></b><span id="musicLabel">paused</span></span></div>
 <div class="lyric" id="lyric" aria-live="polite">jo kehna tha, wo chup mein keh diya</div>
-<a class="btn ytlink" href="https://youtube.com/shorts/Omyy4PwfXkM" target="_blank" rel="noopener">Gaana YouTube par suno <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
 <div class="controls">
 <button type="button" class="btn play" data-music aria-label="Music play ya pause">
 <svg class="ico-play" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>
 <svg class="ico-pause" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
 </button>
+<div style="flex:1;min-width:0"><div class="t1">raat ka halka sa music</div><div class="t2" id="t2">play dabao, loop mein chalega</div></div>
 <div class="eqbars" aria-hidden="true"><span class="bar"></span><span class="bar" style="animation-delay:-.3s"></span><span class="bar" style="animation-delay:-.6s"></span><span class="bar" style="animation-delay:-.15s"></span></div>
-<div class="hint">Play dabao, aur halki si dhun ke saath page ghoomo.</div>
 </div>
 </div>
 </section>
@@ -255,10 +280,10 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="#F08A5D" style="flex:none"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
 </div>
 <div class="cards">
-<div class="card c1"><div class="n">01</div><div class="t">Events</div><div class="h">kuch na kuch chalta rehta hai</div><div class="c">#events →</div></div>
-<div class="card c2"><div class="n">02</div><div class="t">Giveaways</div><div class="h">kismat aazmao, mauka lo</div><div class="c">#giveaways →</div></div>
-<div class="card c3"><div class="n">03</div><div class="t">Games</div><div class="h">dosto ke saath game night</div><div class="c">#games →</div></div>
-<div class="card c4"><div class="n">04</div><div class="t">Dil ki baat</div><div class="h">shayari · raat ki baatein</div><div class="c">#dil-ki-baat →</div></div>
+<a class="card c1 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="events"><div class="n">01</div><div class="t">Events</div><div class="h">kuch na kuch chalta rehta hai</div><div class="c">#events →</div></a>
+<a class="card c2 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="giveaways"><div class="n">02</div><div class="t">Giveaways</div><div class="h">kismat aazmao, mauka lo</div><div class="c">#giveaways →</div></a>
+<a class="card c3 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="games"><div class="n">03</div><div class="t">Games</div><div class="h">dosto ke saath game night</div><div class="c">#games →</div></a>
+<a class="card c4 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="dil"><div class="n">04</div><div class="t">Dil ki baat</div><div class="h">shayari · raat ki baatein</div><div class="c">#chat →</div></a>
 </div>
 </section>
 
@@ -294,6 +319,19 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 <script>
 (function () {
   var INVITE = 'Jazbaat'; // vanity code: discord.gg/Jazbaat
+
+  /* channel links: Discord me channel par right-click karke "Copy Link" karo aur yahan paste karo.
+     Khaali chhodoge to card server ke invite link par le jaayega. */
+  var CHANNELS = {
+    events: '',
+    giveaways: 'https://discord.com/channels/1554760274077028372/1554760275113156627',
+    games: '',
+    dil: 'https://discord.com/channels/1554760274077028372/1554760275494961236'
+  };
+  document.querySelectorAll('a.card[data-ch]').forEach(function (a) {
+    var u = CHANNELS[a.getAttribute('data-ch')];
+    if (u) a.href = u;
+  });
 
   /* ticker */
   var items = ['events', 'giveaways', 'games', 'shayari', 'raat ki baatein', 'music'];
