@@ -1,467 +1,2810 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jazbaat · Discord Community</title>
-<meta name="description" content="Jazbaat: jo dil mein hai, yahan keh do. Shayari, events, giveaways, games aur dil ki baatein.">
-<meta name="theme-color" content="#14110F">
-<meta property="og:title" content="Jazbaat · Discord Community">
-<meta property="og:description" content="Jo dil mein hai, yahan keh do. Join discord.gg/Jazbaat">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<style>
-:root{--accent:#F08A5D;--bg:#14110F;--cream:#EFEBE2;--ink:#1A1612;--muted:#A89F96;--line:#2D2723;--serif:'Instrument Serif',serif;--hand:'Caveat',cursive;--mono:'Geist Mono',ui-monospace,monospace}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:'Geist',system-ui,sans-serif;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-.page{position:relative;overflow:hidden}
-.content{position:relative;z-index:1}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
-.mono{font-family:var(--mono);text-transform:uppercase}
-.btn{cursor:pointer;transition:filter .15s}
-.btn:hover{filter:brightness(1.07)}
-.btn:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazbaat. · Dil Se, Bina Filter</title>
+  <meta name="description" content="Jazbaat — A cozy late-night Hinglish Discord community for shayari, events, giveaways, games, and real conversations." />
+  <meta property="og:title" content="Jazbaat. · Dil Se, Bina Filter" />
+  <meta property="og:description" content="A cozy late-night Hinglish community for shayari, events, giveaways, games, and real conversations." />
+  <meta name="theme-color" content="#14110f" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" id="favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110f'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%23f08a5d' font-family='serif' font-style='italic'%3EJ%3C/text%3E%3C/svg%3E" />
+  <style>
+:root {
+  --bg: #14110f;
+  --surface: #1b1714;
+  --surface-2: #231e1a;
+  --line: #2d2723;
+  --line-soft: rgba(239, 235, 226, 0.1);
+  --accent: #f08a5d;
+  --accent-soft: rgba(240, 138, 93, 0.16);
+  --rose: #e56b8a;
+  --green: #3dbe6b;
+  --amber: #d49b54;
+  --cream: #efebe2;
+  --paper: #f3efe4;
+  --ink: #1a1612;
+  --ink-muted: #574d44;
+  --text: #f3efe6;
+  --muted: #b8afa6;
+  --pink-note: #ebb7c4;
+  --sage-note: #b9d3b2;
 
-/* background */
-.bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(140px);animation:glow 10s ease-in-out infinite,drift 26s ease-in-out infinite}
-.star{position:absolute;border-radius:50%;background:var(--cream);animation:twinkle 5s ease-in-out infinite}
-.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:overlay}
-@keyframes glow{0%,100%{opacity:.2}50%{opacity:.38}}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(90px,60px) scale(1.12)}66%{transform:translate(-60px,110px) scale(.94)}}
-@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.5}100%{transform:translateY(-900px) rotate(180deg);opacity:0}}
-@keyframes shoot{0%{transform:translate(0,0) rotate(25deg);opacity:0}1%{opacity:1}9%{transform:translate(520px,240px) rotate(25deg);opacity:0}100%{transform:translate(520px,240px) rotate(25deg);opacity:0}}
-.fl{position:absolute;animation:rise 22s linear infinite}
-.shoot{position:absolute;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:shoot 9s linear infinite}
-@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
-@keyframes spin{to{transform:rotate(360deg)}}
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-/* nav */
-.nav{border-bottom:1px solid var(--line)}
-.nav .wrap{padding-top:20px;padding-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:16px}
-.avatar{position:relative;width:52px;height:52px;border-radius:50%;background:#2A2420 center/cover no-repeat;border:1px solid #3A322D;display:flex;align-items:center;justify-content:center;font-family:'Tiro Devanagari Hindi',serif;font-size:28px}
-.dot-online{position:absolute;right:-4px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#3DBE6B;border:3px solid var(--bg)}
-.logo{font-family:var(--serif);font-size:38px;letter-spacing:-.5px;line-height:1}
-.logo i{font-style:normal;color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.round{width:52px;height:52px;border-radius:50%;background:transparent;border:1px solid #3A322D;color:var(--cream);display:flex;align-items:center;justify-content:center;padding:0}
-.join-sm{height:52px;padding:0 26px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;font-size:17px;display:flex;align-items:center}
-
-/* hero */
-.hero{padding-top:72px;padding-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;gap:56px 48px}
-.hero-l{flex:1.3 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:2.5px;color:var(--muted)}
-.eyebrow b{width:10px;height:10px;border-radius:50%;background:#3DBE6B;flex:none}
-h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,116px);line-height:.95;letter-spacing:-2px}
-h1 em,h2 em{font-style:italic;color:var(--accent)}
-.sub{font-size:20px;line-height:1.5;color:var(--muted);max-width:520px}
-.sub span{color:var(--cream)}
-.cta{display:inline-flex;align-items:center;gap:clamp(8px,2.4vw,14px);background:var(--accent);color:var(--ink);padding:0 clamp(18px,5.5vw,36px);height:72px;border-radius:999px;font-weight:600;font-size:clamp(14px,4.4vw,20px);white-space:nowrap;max-width:100%;box-shadow:inset 0 3px 6px rgba(255,255,255,.35),0 16px 32px -12px rgba(240,138,93,.6)}
-.hero-r{flex:1 1 320px;min-width:0;display:flex;justify-content:center;padding:24px 0}
-.polaroid-wrap{position:relative;width:100%;max-width:380px;transform:rotate(3deg)}
-.tape{position:absolute;top:-16px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(240,200,140,.6);transform:rotate(-5deg);z-index:2}
-.polaroid{background:var(--cream);padding:16px 16px 20px;border-radius:6px;box-shadow:0 36px 64px -24px rgba(0,0,0,.8);color:var(--ink)}
-.slot{width:100%;aspect-ratio:4/5;background:#2A2420 center/cover no-repeat;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:15px}
-.cap{display:flex;align-items:flex-end;justify-content:space-between;padding:18px 4px 0;gap:12px}
-.cap .hand{font-family:var(--hand);font-weight:600;font-size:32px;line-height:1}
-.cap .date{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:#6B6259}
-.sticker{position:absolute;top:40px;right:-14px;background:var(--accent);color:var(--ink);font-family:var(--hand);font-weight:600;font-size:28px;padding:8px 16px;transform:rotate(6deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.6);z-index:2}
-
-/* player */
-.player-row{padding-bottom:96px;display:flex;justify-content:center}
-.player{width:100%;max-width:560px;background:#1B1714;border:1px solid var(--line);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:20px}
-.player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:2px;color:var(--muted)}
-.player-top .st{display:flex;align-items:center;gap:8px;color:#3DBE6B}
-.player-top .st b{width:10px;height:10px;border-radius:50%;background:#3DBE6B}
-.track{display:flex;align-items:center;gap:20px;background:#241F1B;border-radius:20px;padding:16px 20px}
-.disc{flex:none;animation:spin 7s linear infinite;animation-play-state:paused}
-.track .t1{font-size:20px;font-weight:600}
-.track .t2{font-family:var(--mono);font-size:14px;color:var(--muted);margin-top:4px}
-.controls{display:flex;align-items:center;gap:20px}
-.play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accent);border:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
-.eqbars{display:flex;align-items:flex-end;gap:5px;height:28px}
-.bar{width:4px;height:28px;border-radius:2px;background:var(--accent);transform-origin:bottom;animation:eq 1s ease-in-out infinite;animation-play-state:paused}
-.on .bar,.on .disc{animation-play-state:running}
-.lyric{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.15;color:var(--accent);text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center;padding:0 8px;transition:opacity .6s}
-.ytbox{display:none;align-self:center;width:100%;max-width:356px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#241F1B}
-.ytbox.show{display:block}
-.ytbox iframe{width:100%;height:100%;border:0}
-.ytlink{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #3A322D;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:500}
-.hint{flex:1;min-width:0;font-size:15px;line-height:1.4;color:var(--muted)}
-.ico-pause{display:none}
-.on .ico-pause{display:block}
-.on .ico-play{display:none}
-
-/* marquee */
-.marq-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:30px 0}
-.marq{display:flex;width:max-content;animation:marquee 36s linear infinite}
-.marq div{display:flex;align-items:center;gap:40px;padding-right:40px;font-family:var(--serif);font-style:italic;font-size:48px;white-space:nowrap}
-
-/* facts */
-.facts{display:flex;flex-wrap:wrap}
-.fact{flex:1 1 240px;min-width:0;padding:48px 28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.fact .big{font-family:var(--serif);font-size:72px;line-height:1}
-.fact .lbl{font-family:var(--mono);font-size:14px;letter-spacing:2.5px;color:var(--muted)}
-.fact.live{display:none}
-
-/* sections */
-h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,104px);line-height:1;letter-spacing:-2px}
-.inside{padding-top:120px;padding-bottom:104px;display:flex;flex-direction:column;gap:64px}
-.inside-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
-.cards{display:flex;flex-wrap:wrap;gap:36px 32px;padding:8px 8px 0}
-.card{flex:1 1 440px;min-width:0;padding:40px;display:flex;flex-direction:column;gap:22px}
-a.card{color:inherit}
-.card:hover{filter:brightness(1.07)}
-.card .n{font-family:var(--mono);font-size:15px;letter-spacing:2px}
-.card .t{font-family:var(--serif);font-size:64px;line-height:1;letter-spacing:-1px}
-.card .h{font-family:var(--hand);font-weight:600;font-size:32px;line-height:1.1}
-.card .c{font-family:var(--mono);font-size:15px;letter-spacing:1px;padding-top:12px}
-.c1{background:var(--cream);color:var(--ink);border-radius:24px;transform:rotate(-1.5deg);box-shadow:0 32px 56px -28px rgba(0,0,0,.8)}
-.c1 .n,.c1 .c{color:#6B6259}.c1 .h{color:#3A322D}
-.c2{background:#1E1A17;border:1px solid var(--line);border-radius:24px;transform:rotate(1deg)}
-.c2 .n,.c2 .c{color:var(--muted)}.c2 .h{color:var(--accent)}
-.c3{background:var(--accent);color:var(--ink);border-radius:40px;transform:rotate(.8deg);box-shadow:inset 0 8px 16px rgba(255,255,255,.4),inset 0 -14px 28px rgba(120,40,10,.3),0 28px 48px -24px rgba(240,138,93,.5)}
-.c3 .n,.c3 .c{color:#4A2A1A}
-.c4{background-color:#F3EFE4;background-image:repeating-linear-gradient(transparent 0,transparent 35px,#C9D6E8 35px,#C9D6E8 36px);color:var(--ink);border-radius:12px;border-left:4px solid #E3A0A8;transform:rotate(-.8deg);box-shadow:0 32px 56px -28px rgba(0,0,0,.8)}
-.c4 .n,.c4 .c{color:#6B6259}.c4 .h{color:#2B3A5A}
-
-.usool{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(27,23,20,.6)}
-.usool .wrap{padding-top:104px;padding-bottom:112px;display:flex;flex-direction:column;gap:64px}
-.notes{display:flex;flex-wrap:wrap;gap:32px;padding:8px}
-.note{flex:1 1 230px;min-width:0;color:var(--ink);padding:32px 28px 36px;box-shadow:0 24px 40px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:14px}
-.note .h{font-family:var(--hand);font-weight:600;font-size:38px;line-height:1}
-.note p{margin:0;font-size:16px;line-height:1.55}
-
-.join{padding-top:112px;padding-bottom:112px}
-.join-card{background:var(--cream);color:var(--ink);border-radius:40px;padding:72px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px 56px;box-shadow:0 40px 80px -32px rgba(0,0,0,.8)}
-.join-card .l{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.join-card h2{font-size:clamp(52px,8vw,92px);line-height:.98}
-.join-card h2 em{color:#C2502A}
-.join-card .hand{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.1;color:#3A322D}
-.cta-dark{padding:0 clamp(18px,5.5vw,40px);background:var(--ink);color:var(--cream);box-shadow:none}
-
-footer{border-top:1px solid var(--line)}
-footer .wrap{padding-top:32px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:14px;letter-spacing:1.5px;color:var(--muted)}
-footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
-
-@media (max-width:560px){
- .join-card{padding:48px 20px}
- .card{padding:32px}
- .fact{padding:36px 0}
- .fact .big{font-size:60px}
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
-@media (prefers-reduced-motion:reduce){.orb,.star,.marq,.bar,.disc,.fl,.shoot{animation:none}}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.handwriting {
+  font-family: var(--font-hand);
+}
+
+.container {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ---------------- Atmospheric Background ---------------- */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.24;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+  top: -160px;
+  right: -80px;
+}
+
+.orb-2 {
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, var(--rose), transparent 70%);
+  bottom: 12%;
+  left: -140px;
+  opacity: 0.17;
+  animation-delay: -7s;
+}
+
+.orb-3 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #8a64d6, transparent 70%);
+  top: 46%;
+  right: 12%;
+  opacity: 0.1;
+  animation-delay: -13s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-30px, 28px, 0) scale(1.08);
+  }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(243, 239, 230, 0.55);
+  animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.3);
+  }
+}
+
+.shoot {
+  position: absolute;
+  top: 14%;
+  left: -10%;
+  width: 110px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(240, 138, 93, 0.75), #fff);
+  transform: rotate(18deg);
+  opacity: 0;
+  animation: shoot 14s ease-in-out infinite;
+}
+
+@keyframes shoot {
+  0%, 88% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(18deg);
+  }
+  91% {
+    opacity: 0.85;
+  }
+  97%, 100% {
+    opacity: 0;
+    transform: translate3d(120vw, 35vh, 0) rotate(18deg);
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main,
+header,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------------- Navigation ---------------- */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 14px 0;
+  background: rgba(20, 17, 15, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(239, 235, 226, 0.07);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b231e, #1a1512);
+  border: 1px solid rgba(240, 138, 93, 0.45);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(240, 138, 93, 0.16);
+}
+
+.brand-monogram {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 10px rgba(61, 190, 107, 0.6);
+}
+
+.brand-avatar .online-dot {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nav-links a {
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-pill {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.icon-pill:hover {
+  border-color: var(--accent);
+}
+
+.page.on .icon-pill {
+  border-color: rgba(240, 138, 93, 0.55);
+  background: rgba(240, 138, 93, 0.12);
+  color: var(--accent);
+}
+
+.mini-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.mini-eq span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+.mini-eq span:nth-child(2) {
+  height: 8px;
+}
+
+.mini-eq span:nth-child(3) {
+  height: 5px;
+}
+
+.page.on .mini-eq span {
+  animation: eqPulse 0.75s ease-in-out infinite alternate;
+}
+
+.page.on .mini-eq span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.page.on .mini-eq span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  border-color: rgba(239, 235, 226, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-join-nav {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-join-nav:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* ---------------- Hero Section ---------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 56px;
+  padding: 68px 0 56px;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(27, 23, 20, 0.85);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.pill-sep {
+  color: var(--line);
+}
+
+.pill-open {
+  color: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.15rem, 6.2vw, 5.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: #cdc5bc;
+  max-width: 500px;
+  margin: 0 0 32px;
+  line-height: 1.65;
+  text-shadow: 0 1px 12px rgba(20, 17, 15, 0.8);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.98rem;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(240, 138, 93, 0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(240, 138, 93, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: rgba(27, 23, 20, 0.85);
+  border: 1px solid rgba(239, 235, 226, 0.16);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: rgba(240, 138, 93, 0.1);
+  transform: translateY(-2px);
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+/* Polaroid Scrapbook Stack */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 18px 8px;
+}
+
+.polaroid-back {
+  position: absolute;
+  width: min(335px, 88%);
+  height: 390px;
+  background: #221c18;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transform: rotate(-5.5deg) translate(-16px, 14px);
+  display: flex;
+  align-items: flex-end;
+  padding: 16px 20px;
+  color: var(--muted);
+  box-shadow: var(--shadow-card);
+}
+
+.polaroid-back span {
+  font-size: 1.25rem;
+}
+
+.polaroid {
+  position: relative;
+  width: min(345px, 92%);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 16px 16px 22px;
+  border-radius: 4px;
+  transform: rotate(2.8deg);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.polaroid:hover {
+  transform: rotate(0.6deg) translateY(-4px);
+}
+
+.tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 96px;
+  height: 26px;
+  background: rgba(235, 224, 198, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.sticker {
+  position: absolute;
+  top: 22px;
+  right: -14px;
+  z-index: 4;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 4px 12px;
+  border-radius: 6px;
+  transform: rotate(8deg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.polaroid-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #231c18;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-fallback {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, #4b3123, #17120f);
+  color: var(--cream);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 2.2rem;
+}
+
+.polaroid-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 36px rgba(20, 14, 10, 0.35);
+  pointer-events: none;
+}
+
+.polaroid-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.polaroid-caption {
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.polaroid-date {
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+}
+
+/* ---------------- Ambient Lo-Fi Music Player ---------------- */
+.player-section {
+  padding: 12px 0 44px;
+}
+
+.player-card {
+  max-width: 680px;
+  margin-inline: auto;
+  background: linear-gradient(160deg, rgba(31, 26, 22, 0.94), rgba(22, 19, 16, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.player-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(239, 235, 226, 0.08);
+}
+
+.player-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-kicker {
+  color: var(--muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.status-badge[data-state="playing"] {
+  color: #b7f0cb;
+  border-color: rgba(61, 190, 107, 0.35);
+  background: rgba(61, 190, 107, 0.1);
+}
+
+.status-badge[data-state="playing"] .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(61, 190, 107, 0.8);
+}
+
+.mood-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mood-tab {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  transition: all 0.2s ease;
+}
+
+.mood-tab:hover {
+  color: var(--text);
+}
+
+.mood-tab.active {
+  background: var(--accent-soft);
+  border-color: rgba(240, 138, 93, 0.5);
+  color: var(--accent);
+}
+
+.player-lyric-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.player-lyric {
+  margin: 0;
+  font-size: 1.65rem;
+  color: var(--cream);
+  line-height: 1.25;
+  transition: opacity 0.25s ease;
+}
+
+.lyric-controls {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tiny-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.tiny-icon-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.player-bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(239, 235, 226, 0.08);
+}
+
+.play-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(240, 138, 93, 0.3);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.play-circle:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
+.ico-pause {
+  display: none;
+}
+
+.page.on .ico-play {
+  display: none;
+}
+
+.page.on .ico-pause {
+  display: block;
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-title {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.player-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.player-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.eq-bars span {
+  width: 3px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(240, 138, 93, 0.45);
+  transition: height 0.2s ease, background 0.2s ease;
+}
+
+.eq-bars span:nth-child(2) { height: 11px; }
+.eq-bars span:nth-child(3) { height: 7px; }
+.eq-bars span:nth-child(4) { height: 13px; }
+.eq-bars span:nth-child(5) { height: 6px; }
+
+.page.on .eq-bars span {
+  background: var(--accent);
+  animation: eqPulse 0.7s ease-in-out infinite alternate;
+}
+
+.page.on .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+.page.on .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+.page.on .eq-bars span:nth-child(4) { animation-delay: 0.45s; }
+.page.on .eq-bars span:nth-child(5) { animation-delay: 0.22s; }
+
+@keyframes eqPulse {
+  0% { height: 4px; }
+  100% { height: 19px; }
+}
+
+.volume-wrap input[type="range"] {
+  width: 72px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---------------- Marquee ---------------- */
+.marq-wrap {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(27, 23, 20, 0.55);
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marq-track {
+  display: inline-flex;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  color: #d7cfc5;
+  animation: marquee 32s linear infinite;
+}
+
+.marq-track em {
+  font-style: normal;
+  color: var(--accent);
+  margin: 0 10px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---------------- Balanced 6-Column Facts ---------------- */
+.facts-section {
+  padding: 46px 0;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.fact {
+  padding: 24px 16px;
+  border-right: 1px solid var(--line);
+  transition: background 0.2s ease;
+}
+
+.fact:last-child {
+  border-right: none;
+}
+
+.fact:hover {
+  background: rgba(240, 138, 93, 0.04);
+}
+
+.fact-val {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 2.8vw, 2.45rem);
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+
+.fact-lbl {
+  color: var(--muted);
+}
+
+/* ---------------- Shared Section Header ---------------- */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.section-kicker {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.section-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+/* ---------------- What's Inside Bento Grid ---------------- */
+.inside-section {
+  padding: 46px 0 64px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.bento-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 285px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px) rotate(0deg) !important;
+}
+
+.card-top,
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-num {
+  opacity: 0.7;
+}
+
+.card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(26, 22, 18, 0.08);
+  color: var(--ink);
+}
+
+.card-badge-peach {
+  background: rgba(240, 138, 93, 0.16);
+  color: var(--accent);
+}
+
+.card-badge-ink {
+  background: rgba(26, 22, 18, 0.14);
+  color: var(--ink);
+}
+
+.card-badge-rose {
+  background: rgba(229, 107, 138, 0.16);
+  color: #8b2d47;
+}
+
+.card-body {
+  margin: 22px 0;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+
+.card-sub {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+  opacity: 0.85;
+}
+
+.card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-pills span {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(26, 22, 18, 0.08);
+  color: var(--ink);
+}
+
+.card-pills-ink span {
+  background: rgba(26, 22, 18, 0.12);
+  font-weight: 500;
+}
+
+.card-foot {
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+  border-color: rgba(26, 22, 18, 0.14);
+}
+
+.card-arrow {
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.bento-card:hover .card-arrow {
+  transform: translateX(4px);
+}
+
+/* Card Variants — Explicit high contrast (Bug Fix!) */
+.bento-card.card-cream {
+  background: var(--cream);
+  color: var(--ink);
+  transform: rotate(-0.8deg);
+  box-shadow: var(--shadow-card);
+}
+
+.bento-card.card-dark {
+  background: linear-gradient(155deg, #211b17, #161210);
+  color: var(--cream);
+  border: 1px solid var(--line);
+  transform: rotate(0.9deg);
+  box-shadow: var(--shadow-card);
+}
+
+.bento-card.card-dark .card-foot {
+  border-color: rgba(239, 235, 226, 0.14);
+}
+
+.giveaway-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(240, 138, 93, 0.08);
+  border: 1px dashed rgba(240, 138, 93, 0.4);
+}
+
+.giveaway-preview span {
+  color: var(--accent);
+}
+
+.giveaway-preview strong {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.bento-card.card-peach {
+  background: var(--accent);
+  color: var(--ink);
+  transform: rotate(0.7deg);
+  box-shadow: 10px 10px 0 rgba(240, 138, 93, 0.22), var(--shadow-card);
+}
+
+.bento-card.card-notebook {
+  background-color: var(--paper);
+  color: var(--ink);
+  transform: rotate(-0.7deg);
+  box-shadow: var(--shadow-card);
+  background-image:
+    linear-gradient(90deg, transparent 36px, rgba(229, 107, 138, 0.45) 36px, rgba(229, 107, 138, 0.45) 38px, transparent 38px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(26, 22, 18, 0.08) 27px, rgba(26, 22, 18, 0.08) 28px);
+  padding-left: 52px;
+}
+
+.chat-snippet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-line {
+  font-size: 0.86rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 5px 10px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+/* ---------------- Dil Ki Baat Shayari Wall ---------------- */
+.wall-section {
+  padding: 46px 0 64px;
+}
+
+.wall-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  transition: all 0.2s ease;
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn-write-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.84rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-write-pill:hover {
+  transform: translateY(-1px);
+}
+
+.composer-panel {
+  background: var(--surface);
+  border: 1px solid rgba(240, 138, 93, 0.35);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.composer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.composer-field label,
+.composer-field-sm label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.composer-field textarea,
+.composer-field-sm input,
+.composer-field-sm select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.composer-field textarea:focus,
+.composer-field-sm input:focus,
+.composer-field-sm select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.composer-meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.style-choices {
+  display: flex;
+  gap: 8px;
+}
+
+.style-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.composer-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-ghost {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-submit-note {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.shayari-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.shayari-card {
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 200px;
+  transition: transform 0.25s ease;
+}
+
+.shayari-card:hover {
+  transform: translateY(-4px);
+}
+
+.shayari-card.style-paper {
+  background: var(--paper);
+  color: var(--ink);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 26px,
+    rgba(26, 22, 18, 0.07) 26px,
+    rgba(26, 22, 18, 0.07) 27px
+  );
+}
+
+.shayari-card.style-dark {
+  background: var(--surface);
+  color: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.shayari-card.style-peach {
+  background: #f4a47f;
+  color: var(--ink);
+}
+
+.shayari-tag {
+  opacity: 0.72;
+}
+
+.shayari-quote {
+  font-family: var(--font-hand);
+  font-size: 1.48rem;
+  line-height: 1.32;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.shayari-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.shayari-author {
+  opacity: 0.78;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font-size: 0.8rem;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.like-btn:hover {
+  transform: scale(1.06);
+}
+
+.like-btn.liked {
+  background: rgba(229, 107, 138, 0.22);
+  border-color: var(--rose);
+}
+
+/* ---------------- Weekly Mehfil Schedule ---------------- */
+.mehfil-section {
+  padding: 24px 0 74px;
+}
+
+.mehfil-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.mehfil-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.mehfil-item:hover {
+  border-color: rgba(240, 138, 93, 0.45);
+  transform: translateY(-3px);
+}
+
+.mehfil-day {
+  display: inline-block;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.mehfil-item h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  margin: 0 0 8px;
+}
+
+.mehfil-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ---------------- Ghar Ke Usool (Sticky Notes) ---------------- */
+.usool-band {
+  background: rgba(27, 23, 20, 0.68);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 72px 0;
+}
+
+.pledge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--cream);
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.pledge-btn:hover,
+.pledge-btn.pledged {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sticky-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.sticky {
+  position: relative;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 28px 22px 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s ease;
+}
+
+.sticky:hover {
+  transform: translateY(-6px) rotate(0deg) !important;
+}
+
+.sticky-cream { background: var(--cream); transform: rotate(-1.6deg); }
+.sticky-peach { background: var(--accent); transform: rotate(1.4deg); }
+.sticky-pink  { background: var(--pink-note); transform: rotate(-1.1deg); }
+.sticky-sage  { background: var(--sage-note); transform: rotate(1.7deg); }
+
+.pin {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, rgba(26, 22, 18, 0.55));
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.sticky-idx {
+  display: block;
+  opacity: 0.55;
+  margin-bottom: 8px;
+}
+
+.sticky-title {
+  font-size: 1.65rem;
+  line-height: 1.1;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.sticky p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(26, 22, 18, 0.85);
+}
+
+/* ---------------- Final CTA Card ---------------- */
+.final-cta-section {
+  padding: 76px 0 46px;
+}
+
+.join-card {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-xl);
+  padding: 58px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.join-kicker {
+  display: inline-block;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.join-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.02;
+  margin: 0 0 10px;
+}
+
+.join-title em {
+  font-style: italic;
+  color: #c7572a;
+}
+
+.join-sub {
+  font-size: 1.6rem;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+}
+
+.join-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-dark-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-dark-pill:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.btn-outline-dark {
+  min-height: 54px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 22, 18, 0.25);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: background 0.2s ease;
+}
+
+.btn-outline-dark:hover {
+  background: rgba(26, 22, 18, 0.07);
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 0 42px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.footer-tagline {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+.footer-right {
+  color: var(--muted);
+}
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 60;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------------- Responsive Breakpoints ---------------- */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-top: 44px;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fact:nth-child(3) {
+    border-right: none;
+  }
+
+  .fact:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shayari-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mehfil-grid,
+  .sticky-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .composer-meta-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links,
+  .icon-pill-text,
+  .hide-sm {
+    display: none;
+  }
+
+  .bento-grid,
+  .shayari-grid,
+  .mehfil-grid,
+  .sticky-grid,
+  .composer-meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fact {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fact:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
+  .fact:nth-child(even) {
+    border-right: none;
+  }
+
+  .fact:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .player-right-controls .volume-wrap {
+    display: none;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-dark-pill,
+  .btn-outline-dark {
+    width: 100%;
+  }
+
+  .join-card {
+    padding: 42px 22px;
+    border-radius: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* ---- merged-site additions ---- */
+.facts-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.fact[hidden]{display:none}
+.brand-avatar{overflow:visible;background-size:cover;background-position:center}
+.brand-avatar.has-img .brand-monogram{display:none}
+.shayari-card{position:relative}
+.shayari-card.is-pinned::after{content:'';position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 -2px 3px rgba(0,0,0,.25)}
+.wall-more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.wall-empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:24px 0;margin:0}
+.btn-more{min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--text);font-size:.95rem;font-weight:500}
+.btn-more:hover{background:rgba(240,138,93,.26)}
+.btn-more-ghost{border-color:var(--line);background:transparent;color:var(--muted)}
+.composer-note{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn-submit-note:disabled{opacity:.6;cursor:wait}
+
 </style>
 </head>
 <body>
-<div class="page" id="page">
+  <div id="page" class="page">
+    <!-- Atmospheric Background Layers -->
+    <div class="bg-layer" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="stars" id="starsField"></div>
+      <div class="shoot"></div>
+      <div class="grain"></div>
+    </div>
 
-<div class="bg" aria-hidden="true">
-<div class="orb" style="left:-220px;top:40px;width:640px;height:640px;background:#F08A5D"></div>
-<div class="orb" style="right:-260px;top:1500px;width:620px;height:620px;background:#E56B8A;animation-delay:-6s"></div>
-<div class="orb" style="left:-200px;top:2900px;width:600px;height:600px;background:#F08A5D;animation-delay:-9s"></div>
-<span class="star" style="left:8%;top:320px;width:2px;height:2px;animation-delay:-1s"></span>
-<span class="star" style="left:18%;top:980px;width:3px;height:3px;animation-delay:-3s"></span>
-<span class="star" style="left:27%;top:1900px;width:2px;height:2px;animation-delay:-5s"></span>
-<span class="star" style="left:36%;top:540px;width:2px;height:2px;animation-delay:-2s"></span>
-<span class="star" style="left:47%;top:2400px;width:3px;height:3px;animation-delay:-4s"></span>
-<span class="star" style="left:55%;top:220px;width:2px;height:2px;animation-delay:-6s"></span>
-<span class="star" style="left:63%;top:1300px;width:2px;height:2px;animation-delay:-7s"></span>
-<span class="star" style="left:72%;top:2800px;width:3px;height:3px;animation-delay:-2.5s"></span>
-<span class="star" style="left:81%;top:760px;width:2px;height:2px;animation-delay:-8s"></span>
-<span class="star" style="left:90%;top:1700px;width:3px;height:3px;animation-delay:-1.5s"></span>
-<span class="star" style="left:94%;top:3300px;width:2px;height:2px;animation-delay:-4.5s"></span>
-<span class="star" style="left:12%;top:3500px;width:2px;height:2px;animation-delay:-6.5s"></span>
-<span class="fl" style="left:61%;top:2350px;opacity:0;animation-duration:24s;animation-delay:-18s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#E56B8A"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:67%;top:2448px;opacity:0;animation-duration:26s;animation-delay:-19s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:59%;top:1742px;opacity:0;animation-duration:18s;animation-delay:-2s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:83%;top:671px;opacity:0;animation-duration:25s;animation-delay:-12s"><svg viewBox="0 0 24 24" width="18" height="18" fill="#E56B8A"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:96%;top:3021px;opacity:0;animation-duration:26s;animation-delay:-5s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#E56B8A"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:69%;top:758px;opacity:0;animation-duration:16s;animation-delay:-1s"><svg viewBox="0 0 24 24" width="18" height="18" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:78%;top:623px;opacity:0;animation-duration:28s;animation-delay:-14s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:77%;top:1300px;opacity:0;animation-duration:24s;animation-delay:-7s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:2%;top:3213px;opacity:0;animation-duration:17s;animation-delay:-14s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:72%;top:840px;opacity:0;animation-duration:27s;animation-delay:-8s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:67%;top:1683px;opacity:0;animation-duration:16s;animation-delay:-2s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:53%;top:941px;opacity:0;animation-duration:29s;animation-delay:-9s"><svg viewBox="0 0 24 24" width="18" height="18" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:4%;top:3305px;opacity:0;animation-duration:16s;animation-delay:-6s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:62%;top:2037px;opacity:0;animation-duration:27s;animation-delay:-12s"><svg viewBox="0 0 24 24" width="10" height="10" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:74%;top:3078px;opacity:0;animation-duration:19s;animation-delay:-24s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:13%;top:1774px;opacity:0;animation-duration:21s;animation-delay:-0s"><svg viewBox="0 0 24 24" width="12" height="12" fill="#EFEBE2"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:19%;top:1509px;opacity:0;animation-duration:27s;animation-delay:-3s"><svg viewBox="0 0 24 24" width="14" height="14" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="fl" style="left:61%;top:3764px;opacity:0;animation-duration:23s;animation-delay:-5s"><svg viewBox="0 0 24 24" width="8" height="8" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg></span>
-<span class="shoot" style="left:12%;top:260px;animation-delay:-0s"></span>
-<span class="shoot" style="left:58%;top:700px;animation-delay:-3s"></span>
-<span class="shoot" style="left:30%;top:1500px;animation-delay:-6s"></span>
-<span class="shoot" style="left:75%;top:2300px;animation-delay:-2s"></span>
-<span class="shoot" style="left:20%;top:3000px;animation-delay:-5s"></span>
-<svg class="grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
-</div>
+    <!-- Sticky Navigation -->
+    <header class="nav-wrap">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a href="#top" class="brand">
+          <span class="brand-avatar" id="brandAvatar">
+            <span class="brand-monogram">J.</span>
+            <span class="online-dot"></span>
+          </span>
+          <span class="brand-wordmark">Jazbaat.</span>
+        </a>
 
-<div class="content">
+        <div class="nav-links">
+          <a href="#inside">Inside</a>
+          <a href="#shayari">Dil Ki Baat</a>
+          <a href="#events">Mehfil</a>
+          <a href="#usool">Usool</a>
+        </div>
 
-<!-- NAV -->
-<header class="nav">
-<div class="wrap">
-<div class="brand">
-<div class="avatar" id="avatar">ज<span class="dot-online"></span></div>
-<div class="logo" id="serverName">Jazbaat<i>.</i></div>
-</div>
-<div class="nav-actions">
-<button type="button" class="btn round" data-music aria-label="Background music on ya off">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
-</button>
-<a class="btn join-sm" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener">Join</a>
-</div>
-</div>
-</header>
+        <div class="nav-actions">
+          <button id="navMusicBtn" class="icon-pill" type="button" aria-label="Toggle late-night ambient music" aria-pressed="false" title="Play/Pause Lo-Fi Music">
+            <span class="mini-eq" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="icon-pill-text">Lo-Fi</span>
+          </button>
+          <button class="icon-btn copy-invite-btn" type="button" aria-label="Copy Discord invite link" title="Copy discord.gg/Jazbaat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" class="btn-join-nav">
+            Join <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </nav>
+    </header>
 
-<!-- HERO -->
-<section class="wrap hero">
-<div class="hero-l">
-<div class="eyebrow mono"><b></b><span id="eyebrowText">Discord community · jazbaat.site</span></div>
-<h1>jo dil mein hai,<br><em>yahan keh do.</em></h1>
-<div class="sub">shayari, events, giveaways aur bahut kuch<br><span>yahan har jazbaat ko mile ek awaaz.</span></div>
-<div><a class="btn cta" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener"><span>Join discord.gg/Jazbaat</span>
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
-</div>
-<div class="hero-r">
-<div class="polaroid-wrap">
-<div class="tape"></div>
-<div class="polaroid">
-<div class="slot" id="photo">Server ki photo</div>
-<div class="cap"><div class="hand">dil se, bina filter ♡</div><div class="date">DEC '26</div></div>
-</div>
-<div class="sticker">sab jagah welcome</div>
-</div>
-</div>
-</section>
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero container">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="online-dot"></span>
+            <span class="mono" id="eyebrowText">DISCORD COMMUNITY</span>
+            <span class="pill-sep">·</span>
+            <span class="mono pill-open">24/7 OPEN</span>
+          </div>
 
-<!-- NOW PLAYING -->
-<section class="wrap player-row">
-<div class="player" id="player">
-<div class="player-top mono"><span>Now playing</span><span class="st"><b></b><span id="musicLabel">paused</span></span></div>
-<div class="lyric" id="lyric" aria-live="polite">jo kehna tha, wo chup mein keh diya</div>
-<div class="controls">
-<button type="button" class="btn play" data-music aria-label="Music play ya pause">
-<svg class="ico-play" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>
-<svg class="ico-pause" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-</button>
-<div style="flex:1;min-width:0"><div class="t1">raat ka halka sa music</div><div class="t2" id="t2">play dabao, loop mein chalega</div></div>
-<div class="eqbars" aria-hidden="true"><span class="bar"></span><span class="bar" style="animation-delay:-.3s"></span><span class="bar" style="animation-delay:-.6s"></span><span class="bar" style="animation-delay:-.15s"></span></div>
-</div>
-</div>
-</section>
+          <h1 class="hero-title">
+            jo dil mein hai,<br />
+            yahan <em>keh do.</em>
+          </h1>
 
-<!-- MARQUEE -->
-<div class="marq-wrap" aria-hidden="true"><div class="marq" id="marq"></div></div>
+          <p class="hero-sub">
+            shayari, events, giveaways aur bahut kuch<br class="hide-sm" />
+            yahan har jazbaat ko mile ek awaaz.
+          </p>
 
-<!-- FACTS -->
-<section class="wrap facts">
-<div class="fact live" id="factMembers"><div class="big" id="membersBig">0</div><div class="lbl">MEMBERS</div></div>
-<div class="fact live" id="factOnline"><div class="big" id="onlineBig">0</div><div class="lbl">ONLINE ABHI</div></div>
-<div class="fact"><div class="big">24/7</div><div class="lbl">ALWAYS OPEN</div></div>
-<div class="fact"><div class="big">Free</div><div class="lbl">TO JOIN</div></div>
-<div class="fact"><div class="big">Hinglish</div><div class="lbl">APNI ZUBAAN</div></div>
-<div class="fact"><div class="big">/Jazbaat</div><div class="lbl">INVITE LINK</div></div>
-</section>
+          <div class="hero-cta-row">
+            <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>Join discord.gg/Jazbaat</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <button id="openComposerBtn" type="button" class="btn-secondary">
+              <span>Apni baat likho</span>
+              <span aria-hidden="true">✎</span>
+            </button>
+          </div>
 
-<!-- INSIDE -->
-<section class="wrap inside" id="inside">
-<div class="inside-head">
-<h2>what's <em>inside.</em></h2>
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="#F08A5D" style="flex:none"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
-</div>
-<div class="cards">
-<a class="card c1 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="events"><div class="n">01</div><div class="t">Events</div><div class="h">kuch na kuch chalta rehta hai</div><div class="c">#events →</div></a>
-<a class="card c2 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="giveaways"><div class="n">02</div><div class="t">Giveaways</div><div class="h">kismat aazmao, mauka lo</div><div class="c">#giveaways →</div></a>
-<a class="card c3 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="games"><div class="n">03</div><div class="t">Games</div><div class="h">dosto ke saath game night</div><div class="c">#games →</div></a>
-<a class="card c4 btn" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener" data-ch="dil"><div class="n">04</div><div class="t">Dil ki baat</div><div class="h">shayari · raat ki baatein</div><div class="c">#chat →</div></a>
-</div>
-</section>
+          <div class="hero-trust mono">
+            <span>NO JUDGEMENT</span>
+            <span>·</span>
+            <span>HINGLISH COMMUNITY</span>
+            <span>·</span>
+            <span>FREE TO JOIN</span>
+          </div>
+        </div>
 
-<!-- USOOL -->
-<section class="usool" id="usool">
-<div class="wrap">
-<h2>ghar ke <em>usool.</em></h2>
-<div class="notes">
-<div class="note" style="background:#EFEBE2;transform:rotate(-2.5deg)"><div class="h">izzat sabse pehle</div><p>Har insaan ki baat aur feelings ki respect karo.</p></div>
-<div class="note" style="background:var(--accent);transform:rotate(1.8deg)"><div class="h">judge nahi, suno</div><p>Koi apni baat rakhe to pehle suno, salah tab do jab maange.</p></div>
-<div class="note" style="background:#EBB7C4;transform:rotate(-1.2deg)"><div class="h">privacy ka khayal</div><p>Yahan share hui baatein yahin rehti hain. Screenshot ya forward nahi.</p></div>
-<div class="note" style="background:#B9D3B2;transform:rotate(2.4deg)"><div class="h">spam ko na</div><p>Gaali-galoch, harassment aur promotion ke liye jagah nahi hai.</p></div>
-</div>
-</div>
-</section>
+        <!-- Scrapbook Polaroid Stack -->
+        <div class="hero-visual">
+          <div class="polaroid-back" aria-hidden="true">
+            <span class="handwriting">2:14 AM · #shayari</span>
+          </div>
+          <div class="polaroid" id="heroPolaroid" role="button" tabindex="0" aria-label="Interactive memory polaroid — click to cycle caption">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="sticker">sab jagah welcome</div>
+            <div class="polaroid-frame">
+              <img src="polaroid.jpg" alt="Warm golden hour gathering with fairy lights and chai" class="polaroid-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="polaroid-fallback" style="display: none;">
+                <span>🌙</span>
+                <p class="handwriting">raat, chai &amp; baatein</p>
+              </div>
+              <div class="polaroid-vignette" aria-hidden="true"></div>
+            </div>
+            <div class="polaroid-meta">
+              <span class="handwriting polaroid-caption" id="polaroidCaption">dil se, bina filter ♡</span>
+              <span class="mono polaroid-date">DEC '26</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<!-- JOIN -->
-<section class="wrap join" id="join">
-<div class="join-card">
-<div class="l"><h2>aao, apni <em>jagah</em> le lo.</h2><div class="hand">yahan tumhari baat ko mile apna ghar</div></div>
-<a class="btn cta cta-dark" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener"><span>Join discord.gg/Jazbaat</span>
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-</div>
-</section>
+      <!-- Ambient Lo-Fi Music Player -->
+      <section class="player-section container" aria-label="Ambient late-night music player">
+        <div class="player-card">
+          <div class="player-top">
+            <div class="player-meta-left">
+              <span class="mono player-kicker">NOW PLAYING</span>
+              <span class="status-badge" id="musicStatusBadge" data-state="paused">
+                <span class="status-dot"></span>
+                <span class="mono" id="musicLabel">PAUSED</span>
+              </span>
+            </div>
+            <div class="mood-tabs" role="tablist" aria-label="Lo-fi soundscape mood">
+              <button class="mood-tab active" type="button" data-mood="track" role="tab" aria-selected="true">Jazbaat</button>
+              <button class="mood-tab" type="button" data-mood="baarish" role="tab" aria-selected="false">Raat Ki Baarish</button>
+              <button class="mood-tab" type="button" data-mood="chai" role="tab" aria-selected="false">Chai &amp; Sukoon</button>
+              <button class="mood-tab" type="button" data-mood="mehfil" role="tab" aria-selected="false">2 AM Mehfil</button>
+            </div>
+          </div>
 
-<footer>
-<div class="wrap"><div class="logo">Jazbaat<i>.</i></div><div>JAZBAAT.SITE · DISCORD.GG/JAZBAAT</div></div>
-</footer>
+          <div class="player-lyric-wrap">
+            <p class="handwriting player-lyric" id="playerLyric">
+              “raat ke saath saari baatein bahne do”
+            </p>
+            <div class="lyric-controls">
+              <button id="prevLyricBtn" class="tiny-icon-btn" type="button" aria-label="Previous shayari line" title="Previous line">‹</button>
+              <button id="nextLyricBtn" class="tiny-icon-btn" type="button" aria-label="Next shayari line" title="Next line">›</button>
+            </div>
+          </div>
 
-</div>
-</div>
+          <div class="player-bottom">
+            <button id="playBtn" class="play-circle" type="button" aria-label="Play or pause ambient music" aria-pressed="false">
+              <!-- Play Icon -->
+              <svg class="ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+              <!-- Pause Icon (Fixed from original!) -->
+              <svg class="ico-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
 
-<script>
+            <div class="player-info">
+              <div class="player-title" id="trackTitle">Jazbaat · Main Track</div>
+              <div class="player-sub">play dabao, music loop mein chalega</div>
+            </div>
+
+            <div class="player-right-controls">
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <label class="volume-wrap" aria-label="Music volume">
+                <input id="volumeSlider" type="range" min="0" max="100" value="45" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Marquee -->
+      <div class="marq-wrap" aria-hidden="true">
+        <div class="marq-track">
+          <span>events <em>✦</em> giveaways <em>✦</em> games <em>✦</em> shayari <em>✦</em> raat ki baatein <em>✦</em> late night vc <em>✦</em> music <em>✦</em>&nbsp;</span>
+          <span>events <em>✦</em> giveaways <em>✦</em> games <em>✦</em> shayari <em>✦</em> raat ki baatein <em>✦</em> late night vc <em>✦</em> music <em>✦</em>&nbsp;</span>
+        </div>
+      </div>
+
+      <!-- Balanced 6-Column Facts Grid -->
+      <section class="facts-section container" aria-label="Community statistics">
+        <div class="facts-grid">
+          <div class="fact" id="factMembers" hidden>
+            <div class="fact-val" id="membersVal">0</div>
+            <div class="mono fact-lbl">MEMBERS</div>
+          </div>
+          <div class="fact" id="factOnline" hidden>
+            <div class="fact-val" id="onlineVal">0</div>
+            <div class="mono fact-lbl">ONLINE ABHI</div>
+          </div>
+          <div class="fact"><div class="fact-val">24/7</div><div class="mono fact-lbl">ALWAYS OPEN</div></div>
+          <div class="fact"><div class="fact-val">Free</div><div class="mono fact-lbl">TO JOIN</div></div>
+          <div class="fact"><div class="fact-val">Hinglish</div><div class="mono fact-lbl">APNI ZUBAAN</div></div>
+          <div class="fact"><div class="fact-val">/Jazbaat</div><div class="mono fact-lbl">INVITE LINK</div></div>
+        </div>
+      </section>
+
+      <!-- What's Inside Bento Grid -->
+      <section id="inside" class="inside-section container">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">INSIDE THE SERVER</span>
+            <h2 class="section-title">what's <em>inside.</em></h2>
+          </div>
+          <p class="section-note">chaar kone, har mood ke liye ek jagah.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 01: Events (Cream Card with high-contrast ink) -->
+          <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" data-ch="events" class="bento-card card-cream">
+            <div class="card-top">
+              <span class="mono card-num">01</span>
+              <span class="card-badge">Mehfil</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Events</h3>
+              <p class="handwriting card-sub">kuch na kuch chalta rehta hai</p>
+              <div class="card-pills">
+                <span>Open mic</span>
+                <span>Meetups</span>
+                <span>Announcements</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="mono">#events</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Card 02: Giveaways (Dark Espresso Card) -->
+          <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" data-ch="giveaways" class="bento-card card-dark">
+            <div class="card-top">
+              <span class="mono card-num">02</span>
+              <span class="card-badge card-badge-peach">Drops</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Giveaways</h3>
+              <p class="handwriting card-sub">kismat aazmao, mauka lo</p>
+              <div class="giveaway-preview">
+                <span class="mono">UPDATES</span>
+                <strong>Naye giveaways #giveaways mein</strong>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="mono">#giveaways</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Card 03: Games (3D Tactile Peach Card) -->
+          <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" data-ch="games" class="bento-card card-peach">
+            <div class="card-top">
+              <span class="mono card-num">03</span>
+              <span class="card-badge card-badge-ink">Squad</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Games</h3>
+              <p class="handwriting card-sub">dosto ke saath game night</p>
+              <div class="card-pills card-pills-ink">
+                <span>Game nights</span>
+                <span>Quizzes</span>
+                <span>Challenges</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="mono">#games</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Card 04: Dil ki baat (Lined Notebook Paper Card with high-contrast ink) -->
+          <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" data-ch="chat" class="bento-card card-notebook">
+            <div class="card-top">
+              <span class="mono card-num">04</span>
+              <span class="card-badge card-badge-rose">Safe space</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dil ki baat</h3>
+              <p class="handwriting card-sub">shayari · raat ki baatein</p>
+              <div class="chat-snippet">
+                <div class="chat-line">neend nahi aa rahi kisi ko?</div>
+                <div class="chat-line">chai bana lo, baatein shuru hain ☕</div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="mono">#chat</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Dil Ki Baat Interactive Shayari Wall -->
+      <section id="shayari" class="wall-section container">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">COMMUNITY DIARY</span>
+            <h2 class="section-title">dil ki <em>baat.</em></h2>
+          </div>
+          <div class="wall-controls">
+            <div class="filter-pills" role="group" aria-label="Filter notes by mood">
+              <button class="filter-pill active" type="button" data-filter="all">All</button>
+              <button class="filter-pill" type="button" data-filter="shayari">Shayari</button>
+              <button class="filter-pill" type="button" data-filter="raat">2 AM Thoughts</button>
+              <button class="filter-pill" type="button" data-filter="sukoon">Sukoon</button>
+            </div>
+            <button id="toggleWritePanelBtn" class="btn-write-pill" type="button">+ Write Note</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Inline Composer -->
+        <div id="composerPanel" class="composer-panel" hidden>
+          <form id="noteForm" class="composer-form">
+            <div class="composer-row">
+              <div class="composer-field">
+                <label for="noteText" class="mono">APNI BAAT / SHAYARI</label>
+                <textarea id="noteText" rows="3" maxlength="180" placeholder="Kuch lines jo dil mein hain... (max 180 chars)" required></textarea>
+                <span class="composer-note">Pehle review hota hai, phir sabko dikhta hai.</span>
+                <input type="text" id="noteWebsite" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              </div>
+            </div>
+            <div class="composer-meta-row">
+              <div class="composer-field-sm">
+                <label for="noteAuthor" class="mono">NAAM / HANDLE</label>
+                <input id="noteAuthor" type="text" maxlength="24" placeholder="e.g. Kabir" />
+              </div>
+              <div class="composer-field-sm">
+                <label for="noteCategory" class="mono">MOOD</label>
+                <select id="noteCategory">
+                  <option value="shayari">Shayari</option>
+                  <option value="raat">2 AM Thoughts</option>
+                  <option value="sukoon">Sukoon</option>
+                </select>
+              </div>
+              <div class="composer-field-sm">
+                <label class="mono">PAPER STYLE</label>
+                <div class="style-choices">
+                  <label class="style-chip"><input type="radio" name="noteStyle" value="paper" checked /> <span>Paper</span></label>
+                  <label class="style-chip"><input type="radio" name="noteStyle" value="dark" /> <span>Night</span></label>
+                  <label class="style-chip"><input type="radio" name="noteStyle" value="peach" /> <span>Peach</span></label>
+                </div>
+              </div>
+              <div class="composer-actions">
+                <button type="button" id="cancelComposerBtn" class="btn-ghost">Cancel</button>
+                <button type="submit" class="btn-submit-note">Pin to Wall ♡</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="shayariGrid" class="shayari-grid"></div>
+        <div id="wallMore" class="wall-more"></div>
+      </section>
+
+      <!-- Weekly Mehfil / Events Rhythm -->
+      <section id="events" class="mehfil-section container">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">KYA KYA HOTA HAI</span>
+            <h2 class="section-title">raat ki <em>mehfil.</em></h2>
+          </div>
+          <p class="section-note">timing aur updates ke liye server mein #events dekho.</p>
+        </div>
+
+        <div class="mehfil-grid">
+          <div class="mehfil-item">
+            <span class="mono mehfil-day">EVENTS</span>
+            <h3>Mehfil &amp; Meetups</h3>
+            <p>Open mic, meetups aur community events jab bhi plan hon.</p>
+          </div>
+          <div class="mehfil-item">
+            <span class="mono mehfil-day">SHAYARI</span>
+            <h3>Shayari Open Mic</h3>
+            <p>Khud ki likhi nazm ho ya pasandeeda sher, apni baat sunao.</p>
+          </div>
+          <div class="mehfil-item">
+            <span class="mono mehfil-day">GAMES</span>
+            <h3>Game Night</h3>
+            <p>Dosto ke saath quizzes, games aur fun challenges.</p>
+          </div>
+          <div class="mehfil-item">
+            <span class="mono mehfil-day">GIVEAWAYS</span>
+            <h3>Giveaways</h3>
+            <p>Community ke liye time-time par giveaways. Updates #giveaways mein.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Rules (Ghar Ke Usool) -->
+      <section id="usool" class="usool-band">
+        <div class="container">
+          <div class="section-head usool-head">
+            <div>
+              <span class="mono section-kicker">COMMUNITY ETHOS</span>
+              <h2 class="section-title">ghar ke <em>usool.</em></h2>
+            </div>
+            <button id="pledgeBtn" type="button" class="pledge-btn">
+              <span class="pledge-heart">♡</span>
+              <span id="pledgeLabel">Dil se agree</span>
+            </button>
+          </div>
+
+          <div class="sticky-grid">
+            <article class="sticky sticky-cream">
+              <span class="pin" aria-hidden="true"></span>
+              <span class="mono sticky-idx">01</span>
+              <h3 class="handwriting sticky-title">izzat sabse pehle</h3>
+              <p>Har insaan ki baat aur feelings ki respect karo. Bhed-bhaav ya neech dikhane ki jagah nahi.</p>
+            </article>
+
+            <article class="sticky sticky-peach">
+              <span class="pin" aria-hidden="true"></span>
+              <span class="mono sticky-idx">02</span>
+              <h3 class="handwriting sticky-title">judge nahi, suno</h3>
+              <p>Koi apni baat rakhe to pehle suno, salah tab do jab saamne wala maange.</p>
+            </article>
+
+            <article class="sticky sticky-pink">
+              <span class="pin" aria-hidden="true"></span>
+              <span class="mono sticky-idx">03</span>
+              <h3 class="handwriting sticky-title">privacy ka khayal</h3>
+              <p>Yahan share hui baatein yahin rehti hain. Screenshot ya bina pooche forward nahi.</p>
+            </article>
+
+            <article class="sticky sticky-sage">
+              <span class="pin" aria-hidden="true"></span>
+              <span class="mono sticky-idx">04</span>
+              <h3 class="handwriting sticky-title">spam ko na</h3>
+              <p>Gaali-galoch, harassment aur bina wajah promotion ke liye yahan koi jagah nahi hai.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA Card -->
+      <section class="final-cta-section container">
+        <div class="join-card">
+          <span class="mono join-kicker">DISCORD.GG/JAZBAAT</span>
+          <h2 class="join-title">aao, apni jagah <em>le lo.</em></h2>
+          <p class="handwriting join-sub">yahan tumhari baat ko mile apna ghar</p>
+          <div class="join-actions">
+            <a href="https://discord.gg/Jazbaat" target="_blank" rel="noopener noreferrer" class="btn-dark-pill">
+              <span>Join discord.gg/Jazbaat</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn-outline-dark copy-invite-btn">
+              Copy Invite Link
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer container">
+      <div class="footer-left">
+        <span class="brand-wordmark">Jazbaat.</span>
+        <span class="footer-tagline">dil se, bina filter</span>
+      </div>
+      <div class="mono footer-right">
+        JAZBAAT.SITE · DISCORD.GG/JAZBAAT
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+/**
+ * Self-contained Web Audio API Lo-Fi Ambient Engine for Jazbaat.
+ * Generates warm late-night chords and gentle rain/vinyl ambience without external MP3 files.
+ */
+class JazbaatAudioEngine {
+  constructor() {
+    this.ctx = null;
+    this.masterGain = null;
+    this.noiseNode = null;
+    this.noiseGain = null;
+    this.isPlaying = false;
+    this.volume = 0.45;
+    this.mood = 'baarish';
+    this.chordTimer = null;
+    this.chordIndex = 0;
+
+    this.moods = {
+      baarish: {
+        label: 'Raat Ki Baarish · Soft Lo-Fi Pad',
+        tempoMs: 3600,
+        noiseLevel: 0.045,
+        filterHz: 780,
+        chords: [
+          [261.63, 311.13, 392.0, 466.16], // Cm7
+          [233.08, 293.66, 349.23, 440.0], // Bbmaj7
+          [207.65, 261.63, 311.13, 392.0], // Abmaj7
+          [196.0, 233.08, 293.66, 349.23], // Gm7
+        ],
+      },
+      chai: {
+        label: 'Chai & Sukoon · Warm Acoustic Rhodes',
+        tempoMs: 4000,
+        noiseLevel: 0.018,
+        filterHz: 950,
+        chords: [
+          [220.0, 261.63, 329.63, 392.0], // Am7
+          [174.61, 220.0, 261.63, 329.63], // Fmaj7
+          [261.63, 329.63, 392.0, 493.88], // Cmaj7
+          [196.0, 246.94, 293.66, 349.23], // G7
+        ],
+      },
+      mehfil: {
+        label: '2 AM Mehfil · Midnight Velvet Keys',
+        tempoMs: 4400,
+        noiseLevel: 0.028,
+        filterHz: 650,
+        chords: [
+          [293.66, 349.23, 440.0, 523.25], // Dm7
+          [196.0, 246.94, 293.66, 349.23], // G7
+          [261.63, 329.63, 392.0, 493.88], // Cmaj7
+          [220.0, 261.63, 329.63, 392.0],  // Am7
+        ],
+      },
+    };
+  }
+
+  initContext() {
+    if (this.ctx) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AudioCtx();
+    this.masterGain = this.ctx.createGain();
+    this.masterGain.gain.value = 0;
+    this.masterGain.connect(this.ctx.destination);
+    this.setupAmbienceNoise();
+  }
+
+  setupAmbienceNoise() {
+    const bufferSize = this.ctx.sampleRate * 2;
+    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      data[i] = (lastOut + 0.02 * white) / 1.02;
+      lastOut = data[i];
+      data[i] *= 2.4;
+    }
+
+    this.noiseNode = this.ctx.createBufferSource();
+    this.noiseNode.buffer = buffer;
+    this.noiseNode.loop = true;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 600;
+
+    this.noiseGain = this.ctx.createGain();
+    this.noiseGain.gain.value = this.moods[this.mood].noiseLevel;
+
+    this.noiseNode.connect(filter);
+    filter.connect(this.noiseGain);
+    this.noiseGain.connect(this.masterGain);
+    this.noiseNode.start();
+  }
+
+  playChord() {
+    if (!this.isPlaying || !this.ctx) return;
+    const cfg = this.moods[this.mood];
+    const freqs = cfg.chords[this.chordIndex % cfg.chords.length];
+    this.chordIndex += 1;
+
+    const now = this.ctx.currentTime;
+    const duration = cfg.tempoMs / 1000 + 0.8;
+
+    freqs.forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const subOsc = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const env = this.ctx.createGain();
+
+      osc.type = 'triangle';
+      subOsc.type = 'sine';
+      osc.frequency.value = freq;
+      subOsc.frequency.value = freq * 0.5;
+
+      filter.type = 'lowpass';
+      filter.frequency.value = cfg.filterHz;
+
+      const start = now + idx * 0.08;
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(0.085, start + 0.45);
+      env.gain.exponentialRampToValueAtTime(0.0008, start + duration);
+
+      osc.connect(filter);
+      subOsc.connect(filter);
+      filter.connect(env);
+      env.connect(this.masterGain);
+
+      osc.start(start);
+      subOsc.start(start);
+      osc.stop(start + duration + 0.1);
+      subOsc.stop(start + duration + 0.1);
+    });
+  }
+
+  start() {
+    this.initContext();
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+    this.isPlaying = true;
+    const now = this.ctx.currentTime;
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+    this.masterGain.gain.linearRampToValueAtTime(this.volume, now + 0.5);
+
+    this.playChord();
+    clearInterval(this.chordTimer);
+    this.chordTimer = setInterval(() => this.playChord(), this.moods[this.mood].tempoMs);
+  }
+
+  stop() {
+    this.isPlaying = false;
+    clearInterval(this.chordTimer);
+    if (this.ctx && this.masterGain) {
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+    }
+  }
+
+  toggle() {
+    if (this.isPlaying) {
+      this.stop();
+    } else {
+      this.start();
+    }
+    return this.isPlaying;
+  }
+
+  setVolume(val) {
+    this.volume = Math.max(0, Math.min(1, val));
+    if (this.ctx && this.masterGain && this.isPlaying) {
+      this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
+    }
+  }
+
+  setMood(moodKey) {
+    if (!this.moods[moodKey]) return;
+    this.mood = moodKey;
+    if (this.noiseGain && this.ctx) {
+      this.noiseGain.gain.setTargetAtTime(this.moods[moodKey].noiseLevel, this.ctx.currentTime, 0.2);
+    }
+    if (this.isPlaying) {
+      clearInterval(this.chordTimer);
+      this.playChord();
+      this.chordTimer = setInterval(() => this.playChord(), this.moods[moodKey].tempoMs);
+    }
+    return this.moods[moodKey].label;
+  }
+}
+
+window.JazbaatAudioEngine = JazbaatAudioEngine;
+
+</script>
+  <script>
 (function () {
-  var INVITE = 'Jazbaat'; // vanity code: discord.gg/Jazbaat
+  'use strict';
 
-  /* channel links: Discord me channel par right-click karke "Copy Link" karo aur yahan paste karo.
-     Khaali chhodoge to card server ke invite link par le jaayega. */
-  var CHANNELS = {
-    events: '',
-    giveaways: 'https://discord.com/channels/1554760274077028372/1554760275113156627',
-    games: '',
-    dil: 'https://discord.com/channels/1554760274077028372/1554760275494961236'
+  /* ================= SETTINGS (yahan apni cheezein bharo) ================= */
+  var CONFIG = {
+    INVITE_CODE: 'Jazbaat',
+    INVITE_URL: 'https://discord.gg/Jazbaat',
+    // Card par click karne par kahan jaana hai. Khaali chhodoge to server invite khulega.
+    CHANNELS: {
+      events: '',
+      giveaways: 'https://discord.com/channels/1554760274077028372/1554760275113156627',
+      games: '',
+      chat: 'https://discord.com/channels/1554760274077028372/1554760275494961236'
+    },
+    // Shared notes wall ke liye Supabase (free). Khaali = wall sirf curated notes dikhayegi
+    // aur "Apni baat likho" Discord chat channel par bhejega.
+    SUPABASE_URL: '',
+    SUPABASE_KEY: ''
   };
-  document.querySelectorAll('a.card[data-ch]').forEach(function (a) {
-    var u = CHANNELS[a.getAttribute('data-ch')];
-    if (u) a.href = u;
+  var SB_ON = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY);
+
+  function $(id) { return document.getElementById(id); }
+  var page = $('page');
+  var toastEl = $('toast');
+  var chatUrl = CONFIG.CHANNELS.chat || CONFIG.INVITE_URL;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------- 1. Starfield ---------- */
+  var starsField = $('starsField');
+  if (starsField) {
+    for (var i = 0; i < 42; i++) {
+      var s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 85) + '%';
+      s.style.setProperty('--dur', (2.8 + Math.random() * 4.5).toFixed(2) + 's');
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+      starsField.appendChild(s);
+    }
+  }
+
+  /* ---------- 2. Channel cards ---------- */
+  document.querySelectorAll('[data-ch]').forEach(function (a) {
+    var u = CONFIG.CHANNELS[a.getAttribute('data-ch')];
+    a.href = u || CONFIG.INVITE_URL;
   });
 
-  /* ticker */
-  var items = ['events', 'giveaways', 'games', 'shayari', 'raat ki baatein', 'music'];
-  var star = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#F08A5D"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>';
-  var one = items.map(function (t) { return '<div><span>' + t + '</span>' + star + '</div>'; }).join('');
-  document.getElementById('marq').innerHTML = one + one;
+  /* ---------- 3. Copy invite ---------- */
+  document.querySelectorAll('.copy-invite-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var done = function () { showToast('Copied discord.gg/' + CONFIG.INVITE_CODE + ' ✓'); };
+      var fail = function () { showToast('Invite: discord.gg/' + CONFIG.INVITE_CODE); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONFIG.INVITE_URL).then(done, fail);
+      } else { fail(); }
+    });
+  });
 
-  /* live server data from the public invite endpoint */
+  /* ---------- 4. Live server data (public invite endpoint) ---------- */
   function fmt(n) { return Number(n).toLocaleString('en-IN'); }
   function loadServer() {
-    fetch('https://discord.com/api/v10/invites/' + INVITE + '?with_counts=true')
-      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+    fetch('https://discord.com/api/v10/invites/' + CONFIG.INVITE_CODE + '?with_counts=true')
+      .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
       .then(function (d) {
         var g = d.guild || {};
-        var members = d.approximate_member_count;
-        var online = d.approximate_presence_count;
-        if (typeof members === 'number' && typeof online === 'number') {
-          document.getElementById('eyebrowText').textContent = fmt(online) + ' online · ' + fmt(members) + ' members';
-          document.getElementById('membersBig').textContent = fmt(members);
-          document.getElementById('onlineBig').textContent = fmt(online);
-          document.getElementById('factMembers').style.display = 'flex';
-          document.getElementById('factOnline').style.display = 'flex';
+        var m = d.approximate_member_count, o = d.approximate_presence_count;
+        if (typeof m === 'number' && typeof o === 'number') {
+          $('eyebrowText').textContent = fmt(o) + ' ONLINE · ' + fmt(m) + ' MEMBERS';
+          $('membersVal').textContent = fmt(m);
+          $('onlineVal').textContent = fmt(o);
+          $('factMembers').hidden = false;
+          $('factOnline').hidden = false;
+          var dot = document.querySelector('.brand-avatar .online-dot');
+          if (dot) dot.title = fmt(o) + ' online';
         }
-        if (g.id) {
-          var CDN = 'https://cdn.discordapp.com/';
-          var iconUrl = null, iconBig = null, bannerUrl = null;
-          if (g.icon) {
-            var iext = g.icon.indexOf('a_') === 0 ? 'gif' : 'png';
-            iconUrl = CDN + 'icons/' + g.id + '/' + g.icon + '.' + iext + '?size=512';
-            iconBig = CDN + 'icons/' + g.id + '/' + g.icon + '.' + iext + '?size=1024';
-            var av = document.getElementById('avatar');
-            av.style.backgroundImage = 'url(' + iconUrl + ')';
-            av.childNodes[0].nodeValue = '';
-            var fav = document.querySelector('link[rel="icon"]');
-            if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
-            fav.href = CDN + 'icons/' + g.id + '/' + g.icon + '.png?size=128';
-          }
-          if (g.banner) {
-            var bext = g.banner.indexOf('a_') === 0 ? 'gif' : 'png';
-            bannerUrl = CDN + 'banners/' + g.id + '/' + g.banner + '.' + bext + '?size=1024';
-          }
-          var photoUrl = bannerUrl || (g.splash ? CDN + 'splashes/' + g.id + '/' + g.splash + '.png?size=1024' : null) || iconBig;
-          if (photoUrl) {
-            var ph = document.getElementById('photo');
-            ph.style.backgroundImage = 'url(' + photoUrl + ')';
-            ph.textContent = '';
-          }
+        if (g.id && g.icon) {
+          var ext = g.icon.indexOf('a_') === 0 ? 'gif' : 'png';
+          var url = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.' + ext + '?size=128';
+          var av = $('brandAvatar');
+          av.style.backgroundImage = 'url(' + url + ')';
+          av.classList.add('has-img');
+          $('favicon').href = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.png?size=64';
         }
       })
-      .catch(function () { /* offline or blocked: the static design stays as is */ });
+      .catch(function () { /* offline ya blocked: static design waisa hi rahega */ });
   }
   loadServer();
   setInterval(loadServer, 5 * 60 * 1000);
 
-  /* shayari lines in the player */
-  var lines = ['jo kehna tha, wo chup mein keh diya', 'dil ki baat ab lafzon mein dhal gayi', 'kuch jazbaat bas mehsoos hote hain', 'raat ke saath saari baatein bahne do'];
-  var li = 0, lyricEl = document.getElementById('lyric');
-  setInterval(function () {
-    li = (li + 1) % lines.length;
-    lyricEl.style.opacity = 0;
-    setTimeout(function () { lyricEl.textContent = lines[li]; lyricEl.style.opacity = 1; }, 600);
-  }, 5000);
+  /* ---------- 5. Polaroid captions ---------- */
+  var polaroid = $('heroPolaroid');
+  var caption = $('polaroidCaption');
+  var captions = ['dil se, bina filter ♡', '2 AM chai aur lambi baatein', 'jo keh na sake, yahan likh diya', 'sukoon wali jagah ✨'];
+  var ci = 0;
+  function cycleCaption() { ci = (ci + 1) % captions.length; caption.textContent = captions[ci]; }
+  if (polaroid) {
+    polaroid.addEventListener('click', cycleCaption);
+    polaroid.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleCaption(); }
+    });
+  }
 
-  /* music: your audio file (music.m4a) with ambient fallback */
+  /* ---------- 6. Music: tumhari file + 3 generated moods ---------- */
+  var synth = new window.JazbaatAudioEngine();
   var track = new Audio('music.m4a');
   track.loop = true;
   track.preload = 'auto';
-  track.volume = 0.7;
-  var fileOk = true, audio = null, on = false;
-  var page = document.getElementById('page');
-  var label = document.getElementById('musicLabel');
-  function setOn(v) {
-    on = v;
-    page.classList.toggle('on', on);
-    label.textContent = on ? 'playing' : 'paused';
+  var trackOk = true;
+  track.addEventListener('error', function () { trackOk = false; });
+
+  var playBtn = $('playBtn'), navMusicBtn = $('navMusicBtn');
+  var statusBadge = $('musicStatusBadge'), musicLabel = $('musicLabel');
+  var trackTitle = $('trackTitle'), volumeSlider = $('volumeSlider');
+  var playerLyric = $('playerLyric');
+  var moodTabs = document.querySelectorAll('.mood-tab');
+  var source = 'track', playing = false, vol = 0.45;
+  var labels = {
+    track: 'Jazbaat · Main Track',
+    baarish: 'Raat Ki Baarish · Soft Lo-Fi Pad',
+    chai: 'Chai & Sukoon · Warm Acoustic Rhodes',
+    mehfil: '2 AM Mehfil · Midnight Velvet Keys'
+  };
+  var lyrics = [
+    '“raat ke saath saari baatein bahne do”',
+    '“kuch jazbaat bas mehsoos hote hain”',
+    '“jo kehna tha, wo chup mein keh diya”',
+    '“ek cup chai, aur kisi apne ki awaaz”',
+    '“chaand bhi sunta hai, jab hum khamosh rehte hain”'
+  ];
+  var li = 0;
+  function setLyric(n) {
+    li = (n + lyrics.length) % lyrics.length;
+    playerLyric.style.opacity = '0';
+    setTimeout(function () { playerLyric.textContent = lyrics[li]; playerLyric.style.opacity = '1'; }, 180);
   }
-  track.addEventListener('play', function () { setOn(true); });
-  track.addEventListener('pause', function () { setOn(false); });
-  track.addEventListener('error', function () {
-    fileOk = false;
-    document.getElementById('t2').textContent = 'ambient · tumhare browser mein bana';
+  $('prevLyricBtn').addEventListener('click', function () { setLyric(li - 1); });
+  $('nextLyricBtn').addEventListener('click', function () { setLyric(li + 1); });
+  setInterval(function () { if (playing) setLyric(li + 1); }, 7500);
+
+  function syncUI() {
+    page.classList.toggle('on', playing);
+    playBtn.setAttribute('aria-pressed', String(playing));
+    navMusicBtn.setAttribute('aria-pressed', String(playing));
+    statusBadge.dataset.state = playing ? 'playing' : 'paused';
+    musicLabel.textContent = playing ? 'PLAYING' : 'PAUSED';
+    trackTitle.textContent = labels[source];
+  }
+  function selectTab(key) {
+    moodTabs.forEach(function (t) {
+      var on = t.dataset.mood === key;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+  }
+  function stopAll() { track.pause(); if (synth.isPlaying) synth.stop(); }
+  function play() {
+    stopAll();
+    if (source === 'track' && trackOk) {
+      track.volume = vol;
+      var p = track.play();
+      playing = true;
+      if (p && p.catch) {
+        p.catch(function () { trackOk = false; source = 'baarish'; selectTab(source); play(); });
+      }
+    } else {
+      if (source === 'track') { source = 'baarish'; selectTab(source); }
+      synth.setMood(source);
+      synth.volume = vol;
+      synth.start();
+      playing = true;
+    }
+    syncUI();
+  }
+  function pause() { stopAll(); playing = false; syncUI(); }
+  function toggleMusic() { if (playing) pause(); else play(); }
+
+  playBtn.addEventListener('click', toggleMusic);
+  navMusicBtn.addEventListener('click', toggleMusic);
+  volumeSlider.addEventListener('input', function (e) {
+    vol = Number(e.target.value) / 100;
+    track.volume = vol;
+    synth.setVolume(vol);
+  });
+  moodTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      source = tab.dataset.mood;
+      selectTab(source);
+      play();
+    });
   });
 
-  function startAudio() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    var ctx = new AC();
-    var master = ctx.createGain(); master.gain.value = 0;
-    var filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 900;
-    filter.connect(master); master.connect(ctx.destination);
-    var lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.08; lfoGain.gain.value = 250;
-    lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
-    [73.42, 146.83, 220.0, 261.63, 329.63, 440.0].forEach(function (f, i) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = i % 2 ? 'triangle' : 'sine';
-      o.frequency.value = f; o.detune.value = (i % 3 - 1) * 6;
-      g.gain.value = i === 0 ? 0.16 : 0.06;
-      o.connect(g); g.connect(filter); o.start();
+  /* ---------- 7. Dil ki baat wall ---------- */
+  var CAT = { shayari: 'SHAYARI', raat: '2 AM THOUGHTS', sukoon: 'SUKOON' };
+  var STATIC_NOTES = [
+    { text: 'Jo kehna tha, wo chup mein keh diya,\nlafzon ne bas bahana rakh liya.', author: 'Jazbaat', category: 'shayari', style: 'paper', pinned: true },
+    { text: 'Raat ke 2 baje jab duniya so jaati hai,\ntabhi sabse sachchi baatein hoti hain.', author: 'Jazbaat', category: 'raat', style: 'dark', pinned: true },
+    { text: 'Bina kisi filter ke sunne wala mil jaye,\nto aadha bojh wahin halka ho jata hai.', author: 'Jazbaat', category: 'sukoon', style: 'peach', pinned: true },
+    { text: 'Khamoshiyon ka bhi apna ek shor hota hai,\nbas sunne wale ka dil saaf hona chahiye.', author: 'Jazbaat', category: 'shayari', style: 'dark', pinned: true },
+    { text: 'Har adhoori baat ko poora hone ki zaroorat nahi,\nkuch jazbaat adhure hi pyaare lagte hain.', author: 'Jazbaat', category: 'raat', style: 'peach' },
+    { text: 'Chai thandi ho gayi, par baatein abhi garam hain.', author: 'Jazbaat', category: 'sukoon', style: 'paper' },
+    { text: 'Kuch log waqt guzarne nahi,\nwaqt ko khoobsurat banane aate hain.', author: 'Jazbaat', category: 'shayari', style: 'paper' },
+    { text: 'Neend nahi aati, to koi baat kar lo,\nraat ko bhi kabhi kabhi saathi chahiye.', author: 'Jazbaat', category: 'raat', style: 'dark' },
+    { text: 'Sukoon wahan hai jahan\nkuch samjhaana nahi padta.', author: 'Jazbaat', category: 'sukoon', style: 'peach' }
+  ];
+  var notes = STATIC_NOTES.slice();
+  var filter = 'all', shown = 0, STEP = 6;
+  var grid = $('shayariGrid'), more = $('wallMore');
+  var filterPills = document.querySelectorAll('.filter-pill');
+
+  function noteCard(n) {
+    var card = document.createElement('article');
+    card.className = 'shayari-card style-' + (n.style || 'paper') + (n.pinned ? ' is-pinned' : '');
+    var tag = document.createElement('span');
+    tag.className = 'mono shayari-tag';
+    tag.textContent = (n.pinned ? 'PINNED · ' : '') + (CAT[n.category] || 'JAZBAAT');
+    var q = document.createElement('p');
+    q.className = 'shayari-quote';
+    q.textContent = n.text;
+    var foot = document.createElement('div');
+    foot.className = 'shayari-foot';
+    var au = document.createElement('span');
+    au.className = 'shayari-author';
+    au.textContent = '— ' + (n.author || 'Anonymous');
+    foot.appendChild(au);
+    card.appendChild(tag); card.appendChild(q); card.appendChild(foot);
+    return card;
+  }
+
+  function renderWall() {
+    var list = filter === 'all' ? notes : notes.filter(function (n) { return n.category === filter; });
+    var pinned = list.filter(function (n) { return n.pinned; }).slice(0, 6);
+    var others = list.filter(function (n) { return !n.pinned; });
+    var base = pinned.length ? 0 : Math.min(3, others.length);
+    var count = Math.min(others.length, base + shown);
+    grid.innerHTML = '';
+    pinned.concat(others.slice(0, count)).forEach(function (n) { grid.appendChild(noteCard(n)); });
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'wall-empty';
+      empty.textContent = 'Is mood mein abhi koi note nahi. Pehle tum likho?';
+      grid.appendChild(empty);
+    }
+    more.innerHTML = '';
+    var remaining = others.length - count;
+    if (remaining > 0) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn-more';
+      b.textContent = 'Aur padho (' + remaining + ')';
+      b.addEventListener('click', function () { shown += STEP; renderWall(); });
+      more.appendChild(b);
+    }
+    if (count > base) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'btn-more btn-more-ghost';
+      c.textContent = 'Kam dikhao';
+      c.addEventListener('click', function () {
+        shown = 0; renderWall();
+        $('shayari').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      more.appendChild(c);
+    }
+  }
+  filterPills.forEach(function (p) {
+    p.addEventListener('click', function () {
+      filterPills.forEach(function (x) { x.classList.remove('active'); });
+      p.classList.add('active');
+      filter = p.dataset.filter; shown = 0; renderWall();
     });
-    audio = { ctx: ctx, master: master };
-    return true;
+  });
+
+  function sbHeaders(extra) {
+    var h = { apikey: CONFIG.SUPABASE_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_KEY };
+    for (var k in extra) h[k] = extra[k];
+    return h;
   }
-  function toggle() {
-    try {
-      if (fileOk) {
-        if (on) { track.pause(); }
-        else {
-          var pr = track.play();
-          if (pr && pr.catch) pr.catch(function () { fileOk = false; toggle(); });
-        }
-        return;
-      }
-      if (!on) {
-        if (!audio && !startAudio()) return;
-        audio.ctx.resume();
-        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
-        audio.master.gain.setTargetAtTime(0.35, audio.ctx.currentTime, 1.5);
-        setOn(true);
-      } else {
-        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
-        audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.5);
-        var c = audio.ctx;
-        setTimeout(function () { if (!on) { try { c.suspend(); } catch (e) {} } }, 1800);
-        setOn(false);
-      }
-    } catch (e) {}
+  function loadSharedNotes() {
+    fetch(CONFIG.SUPABASE_URL + '/rest/v1/notes?select=id,text,author,category,style,pinned,created_at&approved=eq.true&order=pinned.desc,created_at.desc&limit=80',
+      { headers: sbHeaders({}) })
+      .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+      .then(function (rows) {
+        if (Array.isArray(rows) && rows.length) { notes = rows; shown = 0; renderWall(); }
+      })
+      .catch(function () { /* curated notes hi dikhte rahenge */ });
   }
-  document.querySelectorAll('[data-music]').forEach(function (b) { b.addEventListener('click', toggle); });
+
+  var composer = $('composerPanel');
+  var writeBtn = $('toggleWritePanelBtn');
+  var heroWriteBtn = $('openComposerBtn');
+  if (SB_ON) {
+    loadSharedNotes();
+    writeBtn.addEventListener('click', function () {
+      composer.hidden = !composer.hidden;
+      if (!composer.hidden) $('noteText').focus();
+    });
+    heroWriteBtn.addEventListener('click', function () {
+      composer.hidden = false;
+      composer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('noteText').focus();
+    });
+    $('cancelComposerBtn').addEventListener('click', function () { composer.hidden = true; });
+    $('noteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if ($('noteWebsite').value) { composer.hidden = true; return; } /* honeypot */
+      var text = $('noteText').value.trim();
+      if (!text) return;
+      if (/https?:\/\/|www\.|discord\.gg/i.test(text)) { showToast('Note mein links allowed nahi hain.'); return; }
+      var last = 0;
+      try { last = Number(localStorage.getItem('jazbaat_last_post') || 0); } catch (x) {}
+      if (Date.now() - last < 60000) { showToast('Thoda ruko, ek minute baad dobara likho.'); return; }
+      var body = {
+        text: text.slice(0, 180),
+        author: $('noteAuthor').value.trim().slice(0, 24) || null,
+        category: $('noteCategory').value,
+        style: (document.querySelector('input[name="noteStyle"]:checked') || { value: 'paper' }).value
+      };
+      var btn = e.target.querySelector('.btn-submit-note');
+      btn.disabled = true;
+      fetch(CONFIG.SUPABASE_URL + '/rest/v1/notes', {
+        method: 'POST',
+        headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('status');
+        try { localStorage.setItem('jazbaat_last_post', String(Date.now())); } catch (x) {}
+        $('noteForm').reset();
+        composer.hidden = true;
+        showToast('Shukriya! Review ke baad tumhari baat wall par dikhegi ♡');
+      }).catch(function () {
+        showToast('Abhi bhej nahi paaye. Thodi der baad try karo.');
+      }).then(function () { btn.disabled = false; });
+    });
+  } else {
+    if (composer) composer.remove();
+    var goChat = function () { window.open(chatUrl, '_blank', 'noopener'); showToast('Discord ke chat channel par likho ♡'); };
+    writeBtn.textContent = 'Discord par likho ↗';
+    writeBtn.addEventListener('click', goChat);
+    heroWriteBtn.querySelector('span').textContent = 'Discord par likho';
+    heroWriteBtn.addEventListener('click', goChat);
+  }
+  renderWall();
+
+  /* ---------- 8. Usool pledge (sirf is browser mein) ---------- */
+  var pledgeBtn = $('pledgeBtn'), pledgeLabel = $('pledgeLabel');
+  var pledged = false;
+  try { pledged = localStorage.getItem('jazbaat_pledged_v2') === '1'; } catch (x) {}
+  function renderPledge() {
+    pledgeBtn.classList.toggle('pledged', pledged);
+    pledgeBtn.querySelector('.pledge-heart').textContent = pledged ? '♥' : '♡';
+    pledgeLabel.textContent = pledged ? 'Dil se agreed' : 'Dil se agree';
+  }
+  pledgeBtn.addEventListener('click', function () {
+    pledged = !pledged;
+    try { localStorage.setItem('jazbaat_pledged_v2', pledged ? '1' : '0'); } catch (x) {}
+    renderPledge();
+    if (pledged) showToast('Shukriya! Welcome to Jazbaat ♡');
+  });
+  renderPledge();
 })();
+
 </script>
 </body>
 </html>
