@@ -63,7 +63,7 @@ h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,1
 h1 em,h2 em{font-style:italic;color:var(--accent)}
 .sub{font-size:20px;line-height:1.5;color:var(--muted);max-width:520px}
 .sub span{color:var(--cream)}
-.cta{display:inline-flex;align-items:center;gap:14px;background:var(--accent);color:var(--ink);padding:0 36px;height:72px;border-radius:999px;font-weight:600;font-size:20px;box-shadow:inset 0 3px 6px rgba(255,255,255,.35),0 16px 32px -12px rgba(240,138,93,.6)}
+.cta{display:inline-flex;align-items:center;gap:clamp(8px,2.4vw,14px);background:var(--accent);color:var(--ink);padding:0 clamp(18px,5.5vw,36px);height:72px;border-radius:999px;font-weight:600;font-size:clamp(14px,4.4vw,20px);white-space:nowrap;max-width:100%;box-shadow:inset 0 3px 6px rgba(255,255,255,.35),0 16px 32px -12px rgba(240,138,93,.6)}
 .hero-r{flex:1 1 320px;min-width:0;display:flex;justify-content:center;padding:24px 0}
 .polaroid-wrap{position:relative;width:100%;max-width:380px;transform:rotate(3deg)}
 .tape{position:absolute;top:-16px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(240,200,140,.6);transform:rotate(-5deg);z-index:2}
@@ -145,14 +145,14 @@ a.card{color:inherit}
 .join-card h2{font-size:clamp(52px,8vw,92px);line-height:.98}
 .join-card h2 em{color:#C2502A}
 .join-card .hand{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.1;color:#3A322D}
-.cta-dark{background:var(--ink);color:var(--cream);box-shadow:none}
+.cta-dark{padding:0 clamp(18px,5.5vw,40px);background:var(--ink);color:var(--cream);box-shadow:none}
 
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:32px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:14px;letter-spacing:1.5px;color:var(--muted)}
 footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 
 @media (max-width:560px){
- .join-card{padding:48px 28px}
+ .join-card{padding:48px 20px}
  .card{padding:32px}
  .fact{padding:36px 0}
  .fact .big{font-size:60px}
@@ -303,7 +303,7 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
 <!-- JOIN -->
 <section class="wrap join" id="join">
 <div class="join-card">
-<div class="l"><h2>aao, apni <em>jagah</em> le lo.</h2><div class="hand">ek hello hi to door hai</div></div>
+<div class="l"><h2>aao, apni <em>jagah</em> le lo.</h2><div class="hand">yahan tumhari baat ko mile apna ghar</div></div>
 <a class="btn cta cta-dark" href="https://discord.gg/Jazbaat" target="_blank" rel="noopener"><span>Join discord.gg/Jazbaat</span>
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
 </div>
@@ -355,21 +355,25 @@ footer .logo{font-size:28px;letter-spacing:0;color:var(--cream)}
           document.getElementById('factMembers').style.display = 'flex';
           document.getElementById('factOnline').style.display = 'flex';
         }
-        if (g.id && g.icon) {
-          var ext = g.icon.indexOf('a_') === 0 ? 'gif' : 'png';
-          var iconUrl = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.' + ext + '?size=512';
-          var av = document.getElementById('avatar');
-          av.style.backgroundImage = 'url(' + iconUrl + ')';
-          av.childNodes[0].nodeValue = '';
-          var fav = document.querySelector('link[rel="icon"]');
-          if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
-          fav.href = iconUrl;
-        }
         if (g.id) {
-          var photoUrl = null;
-          if (g.banner) photoUrl = 'https://cdn.discordapp.com/banners/' + g.id + '/' + g.banner + '.png?size=1024';
-          else if (g.splash) photoUrl = 'https://cdn.discordapp.com/splashes/' + g.id + '/' + g.splash + '.png?size=1024';
-          else if (g.icon) photoUrl = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.png?size=1024';
+          var CDN = 'https://cdn.discordapp.com/';
+          var iconUrl = null, iconBig = null, bannerUrl = null;
+          if (g.icon) {
+            var iext = g.icon.indexOf('a_') === 0 ? 'gif' : 'png';
+            iconUrl = CDN + 'icons/' + g.id + '/' + g.icon + '.' + iext + '?size=512';
+            iconBig = CDN + 'icons/' + g.id + '/' + g.icon + '.' + iext + '?size=1024';
+            var av = document.getElementById('avatar');
+            av.style.backgroundImage = 'url(' + iconUrl + ')';
+            av.childNodes[0].nodeValue = '';
+            var fav = document.querySelector('link[rel="icon"]');
+            if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
+            fav.href = CDN + 'icons/' + g.id + '/' + g.icon + '.png?size=128';
+          }
+          if (g.banner) {
+            var bext = g.banner.indexOf('a_') === 0 ? 'gif' : 'png';
+            bannerUrl = CDN + 'banners/' + g.id + '/' + g.banner + '.' + bext + '?size=1024';
+          }
+          var photoUrl = bannerUrl || (g.splash ? CDN + 'splashes/' + g.id + '/' + g.splash + '.png?size=1024' : null) || iconBig;
           if (photoUrl) {
             var ph = document.getElementById('photo');
             ph.style.backgroundImage = 'url(' + photoUrl + ')';
